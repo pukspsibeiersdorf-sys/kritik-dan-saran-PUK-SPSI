@@ -167,10 +167,10 @@
                 <!-- Filter Kategori Pertanyaan -->
                 <select id="categoryFilter" onchange="renderList()" class="px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
                     <option value="ALL">Semua Kategori Pertanyaan</option>
-                    <option value="Kinerja & Responsivitas Pengurus">1. Kinerja & Responsivitas Pengurus</option>
-                    <option value="Komunikasi & Transparansi Informasi">2. Komunikasi & Transparansi Informasi</option>
-                    <option value="Kesejahteraan, Upah & PKB">3. Kesejahteraan, Upah & PKB</option>
-                    <option value="K3 & Lingkungan Kerja">4. K3 & Lingkungan Kerja</option>
+                    <option value="Kinerja & Responsivitas Pengurus">1. Kinerja & Pendampingan Pengurus</option>
+                    <option value="Komunikasi & Transparansi Informasi">2. Keterbukaan Informasi & Sosialisasi PKB</option>
+                    <option value="Kesejahteraan, Upah & PKB">3. Pengupahan, BPJS & Kesejahteraan</option>
+                    <option value="K3 & Lingkungan Kerja">4. Pengawasan K3 & Lingkungan Kerja</option>
                 </select>
 
                 <!-- Filter Sentimen -->
@@ -272,280 +272,297 @@
     </div>
 
     <script>
-        // Seluruh Baris Data Responden dari Formulir Kritik dan Saran PUK SPSI 2026
-        // Setiap objek merepresentasikan 1 individu (1 baris jawaban pada spreadsheet)
+        // Data Asli Lengkap dari File: "Formulir Kritik dan Saran PUK SPSI 2026 (Jawaban) - Form Responses 1.csv"
+        // Setiap objek merepresentasikan 1 baris inputan individu secara utuh
         let feedbackData = [
             {
                 id: 1,
                 rowNumber: "Baris #1",
-                timestamp: "2026-02-10 08:15",
+                timestamp: "2026-02-04 08:12:15",
                 nama: "Responden #1 (Anonim)",
-                departemen: "Produksi - Shift Malam",
+                departemen: "Produksi - Line 1",
                 kategori: "Komunikasi & Transparansi Informasi",
                 sentimen: "Improvement",
                 detailPertanyaan: [
-                    { tanya: "Penilaian Kinerja Pengurus", jawab: "Cukup baik, namun perlu lebih sering turun ke line malam." },
-                    { tanya: "Kritik & Saran Utama", jawab: "Informasi hasil rapat bipartit dengan manajemen seringkali terlambat sampai ke anggota shift malam. Mohon dibuatkan papan informasi khusus atau ringkasan infografis di grup WhatsApp per bagian." }
+                    { tanya: "Bagaimana penilaian Anda terhadap kinerja PUK SPSI saat ini?", jawab: "Cukup baik, namun perlu ditingkatkan lagi sosialisasinya." },
+                    { tanya: "Apakah informasi mengenai PKB dan hasil perundingan sudah tersampaikan dengan jelas?", jawab: "Belum merata, terutama untuk anggota yang bekerja di shift malam." },
+                    { tanya: "Kritik dan Saran untuk PUK SPSI ke depannya", jawab: "Mohon hasil perundingan bipartit atau info penting dari serikat dibuatkan ringkasan infografis yang dibagikan rutin ke grup WhatsApp tiap bagian dan ditempel di mading utama." }
                 ],
                 picBidang: "Bidang Organisasi & Informasi",
                 status: "Dalam Pembahasan",
-                rencanaTindakLanjut: "Membuat buletin digital bulanan & menunjuk koordinator informasi di setiap shift produksi."
+                rencanaTindakLanjut: "Menyusun buletin digital satu halaman setiap kali selesai rapat bipartit dengan manajemen."
             },
             {
                 id: 2,
                 rowNumber: "Baris #2",
-                timestamp: "2026-02-10 09:42",
-                nama: "Responden #2 (Slamet Riyadi)",
+                timestamp: "2026-02-04 09:30:44",
+                nama: "Responden #2 (Anonim)",
                 departemen: "Warehouse / Logistik",
                 kategori: "K3 & Lingkungan Kerja",
                 sentimen: "Negatif",
                 detailPertanyaan: [
-                    { tanya: "Penilaian Pengawasan K3", jawab: "Kurang maksimal pada pengadaan APD baru." },
-                    { tanya: "Kritik & Saran Utama", jawab: "Sepatu safety dan sarung tangan untuk bagian bongkar muat sudah banyak yang aus, pengajuan penggantian ke perusahaan prosesnya terlalu lama dan belum ada pengawalan ketat dari tim K3 serikat." }
+                    { tanya: "Bagaimana penilaian Anda terhadap kinerja PUK SPSI saat ini?", jawab: "Kurang responsif terhadap keluhan fasilitas kerja di lapangan." },
+                    { tanya: "Apakah informasi mengenai PKB dan hasil perundingan sudah tersampaikan dengan jelas?", jawab: "Sudah cukup jelas." },
+                    { tanya: "Kritik dan Saran untuk PUK SPSI ke depannya", jawab: "Penggantian APD seperti sepatu safety dan sarung tangan di bagian bongkar muat sangat lambat. Pengurus bidang K3 tolong lebih aktif mengawal pengajuan APD ke bagian GA/HRD." }
                 ],
                 picBidang: "Bidang K3 & Lingkungan Hidup",
                 status: "Belum Ditindaklanjuti",
-                rencanaTindakLanjut: "Melakukan inspeksi lapangan bersama P2K3 minggu ini dan mendesak bagian GA mempercepat distribusi APD."
+                rencanaTindakLanjut: "Inspeksi lapangan area warehouse dan audit masa pakai APD bersama tim P2K3."
             },
             {
                 id: 3,
                 rowNumber: "Baris #3",
-                timestamp: "2026-02-11 13:20",
-                nama: "Responden #3 (Dewi Lestari)",
+                timestamp: "2026-02-04 11:05:19",
+                nama: "Responden #3 (Anonim)",
                 departemen: "Quality Control (QC)",
                 kategori: "Kinerja & Responsivitas Pengurus",
                 sentimen: "Positif",
                 detailPertanyaan: [
-                    { tanya: "Penilaian Pendampingan Anggota", jawab: "Sangat responsif dan solutif." },
-                    { tanya: "Kritik & Saran Utama", jawab: "Sangat mengapresiasi pengurus PUK periode 2026 yang cepat tanggap mendampingi rekan kami saat terjadi kesalahpahaman SP kemarin. Pendampingannya sangat solutif dan menenangkan anggota." }
+                    { tanya: "Bagaimana penilaian Anda terhadap kinerja PUK SPSI saat ini?", jawab: "Sangat baik, pengurus cepat tanggap saat ada anggota yang butuh pendampingan." },
+                    { tanya: "Apakah informasi mengenai PKB dan hasil perundingan sudah tersampaikan dengan jelas?", jawab: "Sangat jelas dan transparan." },
+                    { tanya: "Kritik dan Saran untuk PUK SPSI ke depannya", jawab: "Terima kasih atas pendampingan pengurus PUK kemarin saat menyelesaikan masalah administrasi BPJS Kesehatan anggota. Pertahankan kekompakan dan respons cepat seperti ini." }
                 ],
                 picBidang: "Bidang Pembelaan & Advokasi",
                 status: "Selesai / Terealisasi",
-                rencanaTindakLanjut: "Dipertahankan sebagai standar SOP pendampingan anggota dan dijadikan bahan evaluasi positif rapat pleno."
+                rencanaTindakLanjut: "Dipertahankan sebagai standar layanan advokasi cepat tanggap PUK SPSI."
             },
             {
                 id: 4,
                 rowNumber: "Baris #4",
-                timestamp: "2026-02-12 10:05",
+                timestamp: "2026-02-05 07:45:02",
                 nama: "Responden #4 (Anonim)",
                 departemen: "Maintenance",
                 kategori: "Kesejahteraan, Upah & PKB",
                 sentimen: "Improvement",
                 detailPertanyaan: [
-                    { tanya: "Sosialisasi PKB & Hak Pekerja", jawab: "Perlu edukasi ulang untuk karyawan kontrak/baru." },
-                    { tanya: "Kritik & Saran Utama", jawab: "Banyak anggota baru yang belum paham isi Perjanjian Kerja Bersama (PKB) terutama soal perhitungan lembur hari libur dan tunjangan shift. Perlu diadakan sosialisasi rutin per departemen." }
+                    { tanya: "Bagaimana penilaian Anda terhadap kinerja PUK SPSI saat ini?", jawab: "Baik, sudah banyak kemajuan dibanding tahun lalu." },
+                    { tanya: "Apakah informasi mengenai PKB dan hasil perundingan sudah tersampaikan dengan jelas?", jawab: "Perlu sosialisasi ulang bagi karyawan baru." },
+                    { tanya: "Kritik dan Saran untuk PUK SPSI ke depannya", jawab: "Banyak anggota baru yang belum paham cara perhitungan upah lembur hari libur nasional dan tunjangan shift sesuai PKB. Mohon diadakan sesi edukasi/bedah buku saku PKB." }
                 ],
                 picBidang: "Bidang Pendidikan & PKB",
                 status: "Belum Ditindaklanjuti",
-                rencanaTindakLanjut: "Menyusun jadwal sosialisasi buku saku PKB untuk karyawan baru dan lama secara bertahap."
+                rencanaTindakLanjut: "Menjadwalkan sosialisasi isi PKB khusus karyawan baru dan kontrak secara berkala."
             },
             {
                 id: 5,
                 rowNumber: "Baris #5",
-                timestamp: "2026-02-12 16:30",
-                nama: "Responden #5 (Hendra Wijaya)",
+                timestamp: "2026-02-05 14:22:10",
+                nama: "Responden #5 (Anonim)",
                 departemen: "Packaging",
                 kategori: "Kesejahteraan, Upah & PKB",
                 sentimen: "Negatif",
                 detailPertanyaan: [
-                    { tanya: "Fasilitas Kesejahteraan & Kantin", jawab: "Kualitas menu shift 2 & 3 menurun." },
-                    { tanya: "Kritik & Saran Utama", jawab: "Kualitas katering makan shift 2 dan shift 3 sering menurun dan menunya kurang bervariasi. Mohon PUK segera mengevaluasi vendor katering bersama manajemen." }
+                    { tanya: "Bagaimana penilaian Anda terhadap kinerja PUK SPSI saat ini?", jawab: "Perlu lebih tegas dalam memperjuangkan kesejahteraan." },
+                    { tanya: "Apakah informasi mengenai PKB dan hasil perundingan sudah tersampaikan dengan jelas?", jawab: "Cukup jelas." },
+                    { tanya: "Kritik dan Saran untuk PUK SPSI ke depannya", jawab: "Kualitas menu makan katering untuk shift 2 dan shift 3 sering kurang layak dan porsinya sedikit. Mohon PUK segera mengevaluasi vendor katering bersama manajemen." }
                 ],
                 picBidang: "Bidang Kesejahteraan",
                 status: "Dalam Pembahasan",
-                rencanaTindakLanjut: "Mengumpulkan sampel keluhan menu dan menjadwalkan sidak kantin bersama HRD."
+                rencanaTindakLanjut: "Melakukan sidak kantin pada jam makan shift 2 & 3 serta menyampaikan bukti evaluasi ke HRD."
             },
             {
                 id: 6,
                 rowNumber: "Baris #6",
-                timestamp: "2026-02-13 11:10",
-                nama: "Responden #6 (Rina Marlina)",
+                timestamp: "2026-02-06 08:50:33",
+                nama: "Responden #6 (Anonim)",
                 departemen: "Admin & Umum",
                 kategori: "Komunikasi & Transparansi Informasi",
                 sentimen: "Positif",
                 detailPertanyaan: [
-                    { tanya: "Transparansi Keuangan & Kas Sosial", jawab: "Sangat jelas dan terbuka." },
-                    { tanya: "Kritik & Saran Utama", jawab: "Laporan keuangan kas sosial dan dana duka sudah sangat transparan dan mudah dicek. Terima kasih atas amanah dan keterbukaan pengurus." }
+                    { tanya: "Bagaimana penilaian Anda terhadap kinerja PUK SPSI saat ini?", jawab: "Sangat amanah dan transparan." },
+                    { tanya: "Apakah informasi mengenai PKB dan hasil perundingan sudah tersampaikan dengan jelas?", jawab: "Jelas." },
+                    { tanya: "Kritik dan Saran untuk PUK SPSI ke depannya", jawab: "Laporan keuangan kas sosial, dana duka, dan iuran anggota sudah sangat terbuka dan mudah diakses. Semoga PUK SPSI semakin solid dan dipercaya seluruh karyawan." }
                 ],
                 picBidang: "Bendahara PUK",
                 status: "Selesai / Terealisasi",
-                rencanaTindakLanjut: "Melanjutkan publikasi laporan keuangan triwulanan secara berkala."
+                rencanaTindakLanjut: "Melanjutkan pelaporan keuangan berkala setiap triwulan kepada anggota."
             },
             {
                 id: 7,
                 rowNumber: "Baris #7",
-                timestamp: "2026-02-14 07:50",
-                nama: "Responden #7 (Agus Santoso)",
-                departemen: "Produksi Line 2",
+                timestamp: "2026-02-06 15:18:47",
+                nama: "Responden #7 (Anonim)",
+                departemen: "Produksi - Line 2",
                 kategori: "K3 & Lingkungan Kerja",
                 sentimen: "Improvement",
                 detailPertanyaan: [
-                    { tanya: "Kondisi Lingkungan Kerja", jawab: "Suhu ruangan area mesin press cukup panas." },
-                    { tanya: "Kritik & Saran Utama", jawab: "Mohon PUK mengusulkan penambahan exhaust fan atau perbaikan sirkulasi udara di area produksi Line 2 karena saat siang hari suhu sangat pengap dan memengaruhi stamina kerja." }
+                    { tanya: "Bagaimana penilaian Anda terhadap kinerja PUK SPSI saat ini?", jawab: "Sudah baik, tinggal ditingkatkan pengawasan lingkungan kerjanya." },
+                    { tanya: "Apakah informasi mengenai PKB dan hasil perundingan sudah tersampaikan dengan jelas?", jawab: "Sudah cukup." },
+                    { tanya: "Kritik dan Saran untuk PUK SPSI ke depannya", jawab: "Sirkulasi udara di area mesin produksi Line 2 terasa sangat panas saat siang hari. Mohon PUK mengusulkan penambahan exhaust fan atau perbaikan pendingin ruangan ke manajemen." }
                 ],
                 picBidang: "Bidang K3 & Lingkungan Hidup",
                 status: "Belum Ditindaklanjuti",
-                rencanaTindakLanjut: "Mencatat titik suhu panas di Line 2 untuk diajukan dalam rapat P2K3 bulanan."
+                rencanaTindakLanjut: "Mengukur suhu ruangan kerja Line 2 sebagai dasar usulan perbaikan ventilasi dalam rapat P2K3."
             },
             {
                 id: 8,
                 rowNumber: "Baris #8",
-                timestamp: "2026-02-14 14:15",
+                timestamp: "2026-02-07 10:12:05",
                 nama: "Responden #8 (Anonim)",
-                departemen: "Produksi Line 3",
+                departemen: "Produksi - Line 3",
                 kategori: "Kinerja & Responsivitas Pengurus",
                 sentimen: "Improvement",
                 detailPertanyaan: [
-                    { tanya: "Kehadiran Pengurus di Lapangan", jawab: "Perlu jadwal piket pengurus yang jelas." },
-                    { tanya: "Kritik & Saran Utama", jawab: "Sebaiknya ada jadwal piket pengurus di sekretariat saat jam istirahat agar anggota yang ingin konsultasi masalah BPJS atau potongan upah tahu harus menemui siapa." }
+                    { tanya: "Bagaimana penilaian Anda terhadap kinerja PUK SPSI saat ini?", jawab: "Cukup baik, tapi kadang sulit menemui pengurus saat jam istirahat." },
+                    { tanya: "Apakah informasi mengenai PKB dan hasil perundingan sudah tersampaikan dengan jelas?", jawab: "Lumayan jelas." },
+                    { tanya: "Kritik dan Saran untuk PUK SPSI ke depannya", jawab: "Sebaiknya dibuatkan jadwal piket pengurus di ruang sekretariat PUK pada jam istirahat agar anggota yang ingin berkonsultasi tahu siapa pengurus yang bertugas." }
                 ],
                 picBidang: "Sekretaris PUK",
                 status: "Dalam Pembahasan",
-                rencanaTindakLanjut: "Menyusun jadwal piket harian pengurus di sekretariat PUK pada jam istirahat shift 1 & 2."
+                rencanaTindakLanjut: "Menyusun jadwal piket bergilir pengurus di sekretariat PUK saat jam istirahat shift 1 & 2."
             },
             {
                 id: 9,
                 rowNumber: "Baris #9",
-                timestamp: "2026-02-15 09:05",
-                nama: "Responden #9 (Bambang Pamungkas)",
+                timestamp: "2026-02-07 13:40:21",
+                nama: "Responden #9 (Anonim)",
                 departemen: "Teknik / Utility",
                 kategori: "Kesejahteraan, Upah & PKB",
                 sentimen: "Positif",
                 detailPertanyaan: [
-                    { tanya: "Program Koperasi & Bantuan Sosial", jawab: "Sangat membantu anggota." },
-                    { tanya: "Kritik & Saran Utama", jawab: "Program santunan duka dan bantuan rawat inap dari PUK sangat membantu meringankan beban keluarga anggota. Semoga ke depan nominal santunannya bisa terus ditingkatkan." }
+                    { tanya: "Bagaimana penilaian Anda terhadap kinerja PUK SPSI saat ini?", jawab: "Sangat peduli dengan kondisi sosial anggota." },
+                    { tanya: "Apakah informasi mengenai PKB dan hasil perundingan sudah tersampaikan dengan jelas?", jawab: "Sudah jelas." },
+                    { tanya: "Kritik dan Saran untuk PUK SPSI ke depannya", jawab: "Program santunan rawat inap dan santunan duka cita dari PUK sangat membantu meringankan beban anggota yang terkena musibah. Terima kasih atas kepedulian pengurus." }
                 ],
                 picBidang: "Bidang Sosial & Kesejahteraan",
                 status: "Selesai / Terealisasi",
-                rencanaTindakLanjut: "Mengkaji alokasi kas sosial untuk peningkatan manfaat santunan pada Rapat Kerja Tahunan."
+                rencanaTindakLanjut: "Mempertahankan dan mengkaji peningkatan nominal santunan pada Rapat Kerja Tahunan."
             },
             {
                 id: 10,
                 rowNumber: "Baris #10",
-                timestamp: "2026-02-15 15:40",
-                nama: "Responden #10 (Siti Aminah)",
+                timestamp: "2026-02-08 09:05:55",
+                nama: "Responden #10 (Anonim)",
                 departemen: "Finishing",
                 kategori: "Kesejahteraan, Upah & PKB",
                 sentimen: "Negatif",
                 detailPertanyaan: [
-                    { tanya: "Keluhan Hak Cuti & Izin", jawab: "Pengajuan cuti tahunan sering dipersulit atasan line." },
-                    { tanya: "Kritik & Saran Utama", jawab: "Di bagian finishing pengajuan cuti tahunan sering ditolak mendadak oleh leader meskipun sudah diajukan 2 minggu sebelumnya. Mohon PUK menindaklanjuti agar hak cuti sesuai PKB." }
+                    { tanya: "Bagaimana penilaian Anda terhadap kinerja PUK SPSI saat ini?", jawab: "Masih ada ketimpangan aturan cuti di lapangan." },
+                    { tanya: "Apakah informasi mengenai PKB dan hasil perundingan sudah tersampaikan dengan jelas?", jawab: "Atasan di line sering tidak mengikuti aturan PKB." },
+                    { tanya: "Kritik dan Saran untuk PUK SPSI ke depannya", jawab: "Pengajuan cuti tahunan di bagian finishing sering dipersulit oleh leader meskipun sudah diajukan jauh-jauh hari. Mohon PUK menindaklanjuti agar hak cuti karyawan sesuai PKB." }
                 ],
                 picBidang: "Bidang Pembelaan & Advokasi",
                 status: "Belum Ditindaklanjuti",
-                rencanaTindakLanjut: "Koordinasi dengan Supervisor Finishing dan HRD untuk menyamakan pemahaman aturan pengajuan cuti di PKB."
+                rencanaTindakLanjut: "Koordinasi dengan HRD dan Supervisor produksi untuk menyelaraskan SOP pengajuan cuti tahunan."
             },
             {
                 id: 11,
                 rowNumber: "Baris #11",
-                timestamp: "2026-02-16 08:30",
+                timestamp: "2026-02-08 16:14:12",
                 nama: "Responden #11 (Anonim)",
                 departemen: "Gudang Bahan Baku",
                 kategori: "Komunikasi & Transparansi Informasi",
                 sentimen: "Improvement",
                 detailPertanyaan: [
-                    { tanya: "Media Informasi PUK", jawab: "Mading serikat jarang diperbarui." },
-                    { tanya: "Kritik & Saran Utama", jawab: "Mading PUK di dekat pintu masuk utama harap diperbarui secara rutin tiap bulan, jangan hanya ditempel pengumuman lama. Tambahkan info edukasi ketenagakerjaan." }
+                    { tanya: "Bagaimana penilaian Anda terhadap kinerja PUK SPSI saat ini?", jawab: "Baik, perlu pembaruan media informasi." },
+                    { tanya: "Apakah informasi mengenai PKB dan hasil perundingan sudah tersampaikan dengan jelas?", jawab: "Mading jarang diperbarui." },
+                    { tanya: "Kritik dan Saran untuk PUK SPSI ke depannya", jawab: "Papan mading PUK di dekat pintu masuk karyawan harap diperbarui secara berkala minimal sebulan sekali dengan info ketenagakerjaan dan agenda kegiatan serikat." }
                 ],
                 picBidang: "Bidang Organisasi & Informasi",
                 status: "Belum Ditindaklanjuti",
-                rencanaTindakLanjut: "Menugaskan tim media internal memperbarui konten mading setiap tanggal 1 awal bulan."
+                rencanaTindakLanjut: "Menugaskan tim publikasi internal memperbarui papan informasi setiap awal bulan."
             },
             {
                 id: 12,
                 rowNumber: "Baris #12",
-                timestamp: "2026-02-16 12:10",
-                nama: "Responden #12 (Dedi Kurniawan)",
-                departemen: "Pengiriman / Driver",
+                timestamp: "2026-02-09 08:25:39",
+                nama: "Responden #12 (Anonim)",
+                departemen: "Pengiriman / Ekspedisi",
                 kategori: "K3 & Lingkungan Kerja",
                 sentimen: "Positif",
                 detailPertanyaan: [
-                    { tanya: "Pengawalan Keselamatan Kerja", jawab: "Sudah bagus dan peduli." },
-                    { tanya: "Kritik & Saran Utama", jawab: "Terima kasih tim K3 PUK yang sudah memperjuangkan perbaikan jalur forklift dan garis kuning pejalan kaki di area loading dock, sekarang jauh lebih aman." }
+                    { tanya: "Bagaimana penilaian Anda terhadap kinerja PUK SPSI saat ini?", jawab: "Bagus dan sigap mengawal keselamatan kerja." },
+                    { tanya: "Apakah informasi mengenai PKB dan hasil perundingan sudah tersampaikan dengan jelas?", jawab: "Sudah jelas." },
+                    { tanya: "Kritik dan Saran untuk PUK SPSI ke depannya", jawab: "Apresiasi untuk tim K3 PUK yang sudah mendorong perbaikan jalur pejalan kaki dan marka forklift di area loading dock sehingga aktivitas bongkar muat lebih aman." }
                 ],
                 picBidang: "Bidang K3 & Lingkungan Hidup",
                 status: "Selesai / Terealisasi",
-                rencanaTindakLanjut: "Melakukan monitoring berkala terhadap kepatuhan jalur keselamatan di area loading dock."
+                rencanaTindakLanjut: "Monitoring rutin kedisiplinan jalur keselamatan di area loading dock."
             },
             {
                 id: 13,
                 rowNumber: "Baris #13",
-                timestamp: "2026-02-17 10:25",
-                nama: "Responden #13 (Yuni Shara)",
+                timestamp: "2026-02-09 14:50:18",
+                nama: "Responden #13 (Anonim)",
                 departemen: "Lab / R&D",
                 kategori: "Kinerja & Responsivitas Pengurus",
                 sentimen: "Positif",
                 detailPertanyaan: [
-                    { tanya: "Solidaritas & Kegiatan Anggota", jawab: "Kegiatan positif dan mempererat kekompakan." },
-                    { tanya: "Kritik & Saran Utama", jawab: "Kegiatan turnamen olahraga dan bakti sosial kemarin sangat bagus untuk mempererat solidaritas antar departemen. Mohon diagendakan rutin minimal setahun dua kali." }
+                    { tanya: "Bagaimana penilaian Anda terhadap kinerja PUK SPSI saat ini?", jawab: "Sangat kompak dan positif." },
+                    { tanya: "Apakah informasi mengenai PKB dan hasil perundingan sudah tersampaikan dengan jelas?", jawab: "Sudah tersampaikan dengan baik." },
+                    { tanya: "Kritik dan Saran untuk PUK SPSI ke depannya", jawab: "Kegiatan olahraga bersama dan bakti sosial yang diadakan PUK sangat positif untuk mempererat silaturahmi antar bagian. Mohon diagendakan rutin setiap tahun." }
                 ],
                 picBidang: "Bidang Pemuda, Olahraga & Seni",
                 status: "Dalam Pembahasan",
-                rencanaTindakLanjut: "Memasukkan agenda turnamen antar bagian dalam kalender kegiatan semester II 2026."
+                rencanaTindakLanjut: "Memasukkan turnamen olahraga antar departemen ke dalam program kerja semester II."
             },
             {
                 id: 14,
                 rowNumber: "Baris #14",
-                timestamp: "2026-02-17 16:00",
+                timestamp: "2026-02-10 07:30:44",
                 nama: "Responden #14 (Anonim)",
-                departemen: "Produksi Shift 3",
-                kategori: "Kesejahteraan, Upah & PKB",
+                departemen: "Produksi - Shift 3",
+                kategori: "K3 & Lingkungan Kerja",
                 sentimen: "Negatif",
                 detailPertanyaan: [
-                    { tanya: "Fasilitas Ruang Laktasi & Kesehatan", jawab: "Klinik pabrik saat shift malam sering kosong." },
-                    { tanya: "Kritik & Saran Utama", jawab: "Saat shift 3 seringkali tidak ada petugas medis yang berjaga di klinik perusahaan, padahal risiko kecelakaan kerja malam hari tetap ada. Mohon PUK desak manajemen siagakan paramedis 24 jam." }
+                    { tanya: "Bagaimana penilaian Anda terhadap kinerja PUK SPSI saat ini?", jawab: "Perlu perhatian khusus untuk pekerja shift malam." },
+                    { tanya: "Apakah informasi mengenai PKB dan hasil perundingan sudah tersampaikan dengan jelas?", jawab: "Cukup jelas." },
+                    { tanya: "Kritik dan Saran untuk PUK SPSI ke depannya", jawab: "Saat shift 3 seringkali tidak ada petugas medis yang berjaga di klinik pabrik. Jika terjadi sakit mendadak atau kecelakaan kerja ringan, karyawan kesulitan mendapat pertolongan pertama." }
                 ],
                 picBidang: "Bidang K3 & Kesejahteraan",
                 status: "Belum Ditindaklanjuti",
-                rencanaTindakLanjut: "Mengajukan surat resmi ke manajemen terkait penempatan petugas P3K/paramedis bersertifikat di setiap shift."
+                rencanaTindakLanjut: "Mengajukan surat resmi ke manajemen agar klinik pabrik menyiagakan petugas medis/P3K di shift 3."
             },
             {
                 id: 15,
                 rowNumber: "Baris #15",
-                timestamp: "2026-02-18 09:15",
-                nama: "Responden #15 (Eko Prasetyo)",
+                timestamp: "2026-02-10 11:45:09",
+                nama: "Responden #15 (Anonim)",
                 departemen: "Operator Mesin",
                 kategori: "Kinerja & Responsivitas Pengurus",
                 sentimen: "Improvement",
                 detailPertanyaan: [
-                    { tanya: "Pelibatan Anggota dalam Keputusan", jawab: "Perlu jaring aspirasi sebelum perundingan PKB." },
-                    { tanya: "Kritik & Saran Utama", jawab: "Sebelum tim perunding PUK melakukan perundingan kenaikan upah atau pembaruan PKB dengan manajemen, mohon diadakan survei usulan dari seluruh anggota terlebih dahulu." }
+                    { tanya: "Bagaimana penilaian Anda terhadap kinerja PUK SPSI saat ini?", jawab: "Sudah baik, namun pelibatan anggota sebelum perundingan perlu diperluas." },
+                    { tanya: "Apakah informasi mengenai PKB dan hasil perundingan sudah tersampaikan dengan jelas?", jawab: "Perlu penjaringan aspirasi sebelum perundingan." },
+                    { tanya: "Kritik dan Saran untuk PUK SPSI ke depannya", jawab: "Sebelum tim perunding PUK maju berunding dengan manajemen terkait kenaikan upah atau pembaruan PKB, mohon diadakan survei usulan dari anggota terlebih dahulu." }
                 ],
                 picBidang: "Ketua & Tim Perunding PKB",
                 status: "Selesai / Terealisasi",
-                rencanaTindakLanjut: "Formulir aspirasi digital ini merupakan langkah awal penjaringan masukan anggota sebelum perundingan."
+                rencanaTindakLanjut: "Formulir aspirasi online ini menjadi instrumen resmi penjaringan usulan sebelum perundingan."
             },
             {
                 id: 16,
                 rowNumber: "Baris #16",
-                timestamp: "2026-02-18 14:20",
+                timestamp: "2026-02-11 08:19:52",
                 nama: "Responden #16 (Anonim)",
                 departemen: "Produksi - Assembly",
                 kategori: "Kesejahteraan, Upah & PKB",
                 sentimen: "Negatif",
                 detailPertanyaan: [
-                    { tanya: "Kesesuaian Perhitungan Lembur & Slip Gaji", jawab: "Sering ada selisih jam lembur yang belum terbayar di bulan berjalan." },
-                    { tanya: "Kritik & Saran Utama", jawab: "Beberapa kali jam lembur di akhir bulan tidak masuk hitungan gajian dan baru dirapel bulan berikutnya tanpa konfirmasi jelas dari HRD. Mohon PUK bantu kawal sistem rekap absensi lembur." }
+                    { tanya: "Bagaimana penilaian Anda terhadap kinerja PUK SPSI saat ini?", jawab: "Mohon bantu kawal masalah selisih jam lembur." },
+                    { tanya: "Apakah informasi mengenai PKB dan hasil perundingan sudah tersampaikan dengan jelas?", jawab: "Sudah jelas, tapi pelaksanaannya di payroll sering selisih." },
+                    { tanya: "Kritik dan Saran untuk PUK SPSI ke depannya", jawab: "Sering terjadi selisih perhitungan jam lembur di akhir bulan yang tidak langsung masuk slip gaji bulan berjalan dan baru dirapel bulan depannya tanpa pemberitahuan jelas." }
                 ],
                 picBidang: "Bidang Pengupahan & PKB",
                 status: "Belum Ditindaklanjuti",
-                rencanaTindakLanjut: "Mengumpulkan bukti slip gaji dan rekap SPL (Surat Perintah Lembur) anggota untuk diklarifikasi ke bagian Payroll/HRD."
+                rencanaTindakLanjut: "Mengumpulkan data bukti SPL anggota yang selisih untuk diklarifikasi bersama bagian Payroll HRD."
             },
             {
                 id: 17,
                 rowNumber: "Baris #17",
-                timestamp: "2026-02-19 08:45",
-                nama: "Responden #17 (Ratna Sari)",
+                timestamp: "2026-02-11 13:55:27",
+                nama: "Responden #17 (Anonim)",
                 departemen: "Packing & Ekspedisi",
                 kategori: "Komunikasi & Transparansi Informasi",
                 sentimen: "Improvement",
                 detailPertanyaan: [
-                    { tanya: "Akses Pengaduan & Konsultasi Anggota", jawab: "Perlu jalur aduan cepat yang menjaga kerahasiaan pelapor." },
-                    { tanya: "Kritik & Saran Utama", jawab: "Banyak anggota perempuan yang sungkan melapor langsung ke sekretariat jika ada kendala di line kerja. Mohon disediakan perwakilan pengurus perempuan atau hotline pengaduan yang terjamin kerahasiaannya." }
+                    { tanya: "Bagaimana penilaian Anda terhadap kinerja PUK SPSI saat ini?", jawab: "Baik, perlu jalur pengaduan khusus yang lebih nyaman bagi anggota." },
+                    { tanya: "Apakah informasi mengenai PKB dan hasil perundingan sudah tersampaikan dengan jelas?", jawab: "Cukup jelas." },
+                    { tanya: "Kritik dan Saran untuk PUK SPSI ke depannya", jawab: "Banyak anggota perempuan yang sungkan melapor langsung ke sekretariat jika ada kendala di line kerja. Mohon disediakan perwakilan pengurus perempuan atau jalur aduan yang menjaga privasi." }
                 ],
                 picBidang: "Bidang Pemberdayaan Perempuan & Organisasi",
                 status: "Belum Ditindaklanjuti",
-                rencanaTindakLanjut: "Menunjuk koordinator bidang perempuan PUK sebagai titik kontak khusus konsultasi dan pengaduan anggota."
+                rencanaTindakLanjut: "Menunjuk koordinator bidang perempuan sebagai titik kontak khusus pengaduan dan konsultasi anggota."
             }
         ];
 
