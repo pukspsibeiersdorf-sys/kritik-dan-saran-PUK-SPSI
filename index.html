@@ -1,1051 +1,279 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard Tindak Lanjut Kritik & Saran - PUK SPSI 2026</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome untuk Ikon -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Chart.js untuk Visualisasi Data -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <!-- SheetJS untuk membaca langsung file Excel (.xlsx / .xls) -->
-    <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        spsi: {
-                            blue: '#1e3a8a',
-                            light: '#3b82f6',
-                            accent: '#f59e0b',
-                            dark: '#0f172a'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel Rapat Pengurus: Kritik & Saran Anggota PUK SPSI 2026</title>
+<style>
+:root{--navy:#1b3a8c;--ink:#14213d;--mut:#4b5870;--line:#d9e0ec;--bg:#eef1f6;--pos:#056b4c;--posb:#d4f1e4;--imp:#8a5200;--impb:#fdecc4;--neg:#a61b1b;--negb:#fcdcdc}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20}
+.top div.in{max-width:1180px;margin:auto;padding:12px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.top h1{font-size:1.15rem;margin:0}.top p{margin:0;font-size:.85rem;color:#c7d4f5}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid #fff5;background:#ffffff1a;color:#fff;padding:8px 14px;border-radius:8px;font-weight:600;font-size:.9rem}
+.btn:hover{background:#ffffff33}
+.btn.go{background:#f59e0b;color:#14213d;border-color:#f59e0b}
+.wrap{max-width:1180px;margin:auto;padding:20px}
+section{margin-bottom:24px}
+h2{font-size:1.2rem;margin:0 0 4px}.sub{margin:0 0 12px;color:var(--mut);font-size:.9rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
+.brief{display:grid;gap:16px;grid-template-columns:1.1fr 1fr}
+.say{font-size:1.25rem;line-height:1.4;margin:0 0 14px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.tile{text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;border-top:5px solid var(--line)}
+.tile b{display:block;font-size:1.8rem;line-height:1.1}.tile span{font-size:.82rem;color:var(--mut)}
+.tile.pos{border-top-color:var(--pos)}.tile.imp{border-top-color:#d98a00}.tile.neg{border-top-color:var(--neg)}
+.stack{display:flex;height:18px;border-radius:9px;overflow:hidden;background:var(--line);margin:8px 0}
+.legend{display:grid;gap:6px;font-size:.92rem}
+.legend span i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+.themes{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.theme{text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:14px}
+.theme.on{border-color:var(--navy);background:#f5f8ff}
+.theme h3{margin:0 0 2px;font-size:1rem}.theme p{margin:0 0 10px;font-size:.82rem;color:var(--mut)}
+.theme .n{font-size:.9rem;margin-top:8px}
+.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--line)}
+.bar i,.stack i{display:block;height:100%}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.filters input{flex:1 1 240px}.filters input,.filters select{padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.item{background:#fff;border:1px solid var(--line);border-left:8px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:12px}
+.item.pos{border-left-color:var(--pos)}.item.imp{border-left-color:#d98a00}.item.neg{border-left-color:var(--neg)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.85rem;color:var(--mut)}
+.b{padding:2px 10px;border-radius:99px;font-weight:700;font-size:.82rem}
+.b.pos{background:var(--posb);color:var(--pos)}.b.imp{background:var(--impb);color:var(--imp)}.b.neg{background:var(--negb);color:var(--neg)}
+.cat{background:#e8edf8;color:var(--navy);padding:2px 10px;border-radius:99px;font-weight:600;font-size:.82rem}
+blockquote{margin:10px 0;font-size:1.08rem;line-height:1.55;max-width:75ch}
+details{font-size:.9rem;color:var(--mut)}summary{cursor:pointer;color:var(--navy);font-weight:600}
+.qa{margin:8px 0 0;padding:8px 12px;background:#f6f8fb;border-radius:8px}.qa small{display:block;color:var(--mut)}
+.act{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-end;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.act p{margin:0;font-size:.92rem;max-width:70ch}.act small{color:var(--mut)}
+.ctl{display:flex;gap:8px}.ctl select,.ctl button{padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:.9rem}
+.ctl button{background:var(--navy);color:#fff;border-color:var(--navy)}
+.s0{background:#fcdcdc!important}.s1{background:#fdecc4!important}.s2{background:#d4f1e4!important}
+.empty{text-align:center;padding:36px;color:var(--mut)}
+footer{text-align:center;font-size:.82rem;color:var(--mut);padding-bottom:30px}
+footer button{background:none;border:0;color:var(--navy);text-decoration:underline}
+/* Mode rapat */
+.focus{position:fixed;inset:0;background:var(--bg);z-index:50;overflow:auto;display:flex;flex-direction:column}
+.focus[hidden]{display:none}
+.fh{background:var(--navy);color:#fff;padding:12px 24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.fh b{font-size:1.1rem}.fh .prog{flex:1;min-width:120px;height:8px;background:#ffffff33;border-radius:4px;overflow:hidden}.fh .prog i{display:block;height:100%;background:#f59e0b}
+.fb{flex:1;display:grid;grid-template-columns:1.4fr 1fr;gap:20px;max-width:1280px;width:100%;margin:auto;padding:24px}
+.fb blockquote{font-size:1.75rem;line-height:1.45;max-width:none;margin:16px 0;font-weight:500}
+.side{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;align-self:start}
+.side h3{margin:0 0 12px}.side label{display:block;font-weight:600;font-size:.88rem;margin:12px 0 4px}
+.side input,.side textarea,.side select{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.seg{display:grid;gap:6px}.seg button{padding:10px;border:2px solid var(--line);border-radius:8px;background:#fff;font-weight:600;text-align:left}
+.seg button.on{border-color:var(--navy);background:#e8edf8}
+.ff{display:flex;justify-content:space-between;padding:14px 24px;background:#fff;border-top:1px solid var(--line);position:sticky;bottom:0}
+.ff button{padding:10px 22px;border-radius:8px;border:1px solid var(--navy);background:var(--navy);color:#fff;font-weight:700}
+.ff button:disabled{opacity:.35;cursor:default}
+dialog{border:0;border-radius:14px;padding:22px;width:min(520px,94vw);box-shadow:0 20px 60px #0006}
+dialog::backdrop{background:#0f172a88}
+dialog label{display:block;font-weight:600;font-size:.88rem;margin:10px 0 4px}
+dialog input,dialog select,dialog textarea{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:8px}
+.toast{position:fixed;bottom:20px;right:20px;background:#14213d;color:#fff;padding:12px 18px;border-radius:10px;z-index:99;opacity:0;transition:opacity .25s;pointer-events:none;max-width:80vw}
+.toast.on{opacity:1}
+@media(max-width:900px){.brief,.fb{grid-template-columns:1fr}.themes{grid-template-columns:1fr 1fr}.tiles{grid-template-columns:1fr 1fr}.fb blockquote{font-size:1.3rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased">
-
-    <!-- Navbar / Header -->
-    <header class="bg-spsi-blue text-white shadow-md sticky top-0 z-30">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
-            <div class="flex items-center gap-3">
-                <div class="bg-white text-spsi-blue p-2.5 rounded-xl font-bold text-xl shadow-sm">
-                    <i class="fa-solid fa-users-gear"></i>
-                </div>
-                <div>
-                    <h1 class="text-lg sm:text-xl font-bold tracking-tight">Evaluasi Kritik & Saran PUK SPSI</h1>
-                    <p class="text-xs text-blue-200">Dashboard Penjabaran & Tindak Lanjut Pengurus • Periode 2026</p>
-                </div>
-            </div>
-            <div class="flex items-center gap-2 w-full sm:w-auto justify-end flex-wrap">
-                <label class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm px-4 py-2 rounded-lg shadow transition flex items-center gap-2 cursor-pointer">
-                    <i class="fa-solid fa-file-excel"></i> Impor Excel / CSV
-                    <input type="file" id="csvFileInput" accept=".xlsx,.xls,.csv" class="hidden" onchange="handleFileUpload(event)">
-                </label>
-                <button onclick="openAddModal()" class="bg-amber-500 hover:bg-amber-600 text-slate-900 font-semibold text-sm px-4 py-2 rounded-lg shadow transition flex items-center gap-2">
-                    <i class="fa-solid fa-plus"></i> Input Respon Baru
-                </button>
-                <button onclick="exportReport()" class="bg-blue-800 hover:bg-blue-700 border border-blue-600 text-white text-sm px-4 py-2 rounded-lg transition flex items-center gap-2">
-                    <i class="fa-solid fa-file-export"></i> Ekspor Ringkasan
-                </button>
-            </div>
-        </div>
-    </header>
-
-    <!-- Main Container -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-
-        <!-- KPI / Ringkasan Sentimen -->
-        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <!-- Total Responden -->
-            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex items-center justify-between">
-                <div>
-                    <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Total Responden</p>
-                    <h2 id="stat-total" class="text-3xl font-bold text-slate-800 mt-1">0</h2>
-                    <p class="text-xs text-slate-400 mt-1">1 Baris = 1 Individu Anggota</p>
-                </div>
-                <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl">
-                    <i class="fa-solid fa-users"></i>
-                </div>
-            </div>
-
-            <!-- Sentimen Positif / Apresiasi -->
-            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex items-center justify-between cursor-pointer hover:border-emerald-300 transition" onclick="quickFilterSentiment('Positif')">
-                <div>
-                    <p class="text-xs font-medium text-emerald-600 uppercase tracking-wider">Tanggapan Positif</p>
-                    <h2 id="stat-positif" class="text-3xl font-bold text-emerald-600 mt-1">0</h2>
-                    <p class="text-xs text-slate-400 mt-1">Apresiasi & Kinerja Baik</p>
-                </div>
-                <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl">
-                    <i class="fa-solid fa-thumbs-up"></i>
-                </div>
-            </div>
-
-            <!-- Perlu Improvement / Saran -->
-            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex items-center justify-between cursor-pointer hover:border-amber-300 transition" onclick="quickFilterSentiment('Improvement')">
-                <div>
-                    <p class="text-xs font-medium text-amber-600 uppercase tracking-wider">Perlu Improvement</p>
-                    <h2 id="stat-improvement" class="text-3xl font-bold text-amber-600 mt-1">0</h2>
-                    <p class="text-xs text-slate-400 mt-1">Saran Perbaikan Sistem/Program</p>
-                </div>
-                <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl">
-                    <i class="fa-solid fa-lightbulb"></i>
-                </div>
-            </div>
-
-            <!-- Sentimen Negatif / Keluhan Kritis -->
-            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex items-center justify-between cursor-pointer hover:border-rose-300 transition" onclick="quickFilterSentiment('Negatif')">
-                <div>
-                    <p class="text-xs font-medium text-rose-600 uppercase tracking-wider">Tanggapan Negatif</p>
-                    <h2 id="stat-negatif" class="text-3xl font-bold text-rose-600 mt-1">0</h2>
-                    <p class="text-xs text-slate-400 mt-1">Keluhan Kritis & Mendesak</p>
-                </div>
-                <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-xl">
-                    <i class="fa-solid fa-triangle-exclamation"></i>
-                </div>
-            </div>
-        </section>
-
-        <!-- Visualisasi Grafik & Penjabaran Poin Penting -->
-        <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <!-- Grafik Distribusi -->
-            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 lg:col-span-1 flex flex-col justify-between">
-                <div>
-                    <h3 class="font-bold text-slate-800 text-base">Proporsi Sentimen Anggota</h3>
-                    <p class="text-xs text-slate-500 mb-4">Klik kategori kartu di atas untuk memfilter</p>
-                </div>
-                <div class="relative h-56 w-full flex items-center justify-center">
-                    <canvas id="sentimentChart"></canvas>
-                </div>
-                <div class="mt-4 pt-3 border-t border-slate-100 flex justify-between text-xs text-slate-500">
-                    <span>Progres Tindak Lanjut:</span>
-                    <span id="progress-text" class="font-bold text-blue-600">0% Selesai</span>
-                </div>
-            </div>
-
-            <!-- Ringkasan Eksekutif & Penjabaran per Pertanyaan Formulir -->
-            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 lg:col-span-2 flex flex-col justify-between">
-                <div>
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-                        <div>
-                            <h3 class="font-bold text-slate-800 text-base">Penjabaran per Fokus Pertanyaan Formulir</h3>
-                            <p class="text-xs text-slate-500">Pengelompokan otomatis berdasarkan aspek penilaian PUK SPSI</p>
-                        </div>
-                        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-blue-50 text-blue-700">
-                            <i class="fa-solid fa-layer-group mr-1.5"></i> 4 Pilar Utama
-                        </span>
-                    </div>
-
-                    <div id="question-summary-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3">
-                        <!-- Diisi secara dinamis oleh JS -->
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Filter & Pencarian -->
-        <section class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 space-y-4">
-            <div class="flex flex-col md:flex-row gap-3 justify-between">
-                <!-- Pencarian -->
-                <div class="relative flex-1">
-                    <i class="fa-solid fa-search absolute left-3.5 top-3 text-slate-400 text-sm"></i>
-                    <input type="text" id="searchInput" onkeyup="renderList()" placeholder="Cari kata kunci (misal: K3, sosialisasi, transparansi, BPJS, lembur)..." 
-                        class="w-full pl-10 pr-4 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
-                </div>
-
-                <!-- Filter Kategori Pertanyaan -->
-                <select id="categoryFilter" onchange="renderList()" class="px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    <option value="ALL">Semua Kategori Pertanyaan</option>
-                    <option value="Kinerja & Responsivitas Pengurus">1. Kinerja & Pendampingan Pengurus</option>
-                    <option value="Komunikasi & Transparansi Informasi">2. Keterbukaan Informasi & Sosialisasi PKB</option>
-                    <option value="Kesejahteraan, Upah & PKB">3. Pengupahan, BPJS & Kesejahteraan</option>
-                    <option value="K3 & Lingkungan Kerja">4. Pengawasan K3 & Lingkungan Kerja</option>
-                </select>
-
-                <!-- Filter Sentimen -->
-                <select id="sentimentFilter" onchange="renderList()" class="px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    <option value="ALL">Semua Sentimen</option>
-                    <option value="Positif">Positif (Apresiasi)</option>
-                    <option value="Improvement">Perlu Improvement (Saran)</option>
-                    <option value="Negatif">Negatif (Keluhan)</option>
-                </select>
-
-                <!-- Filter Status Tindak Lanjut -->
-                <select id="statusFilter" onchange="renderList()" class="px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    <option value="ALL">Semua Status</option>
-                    <option value="Belum Ditindaklanjuti">Belum Ditindaklanjuti</option>
-                    <option value="Dalam Pembahasan">Dalam Pembahasan</option>
-                    <option value="Selesai / Terealisasi">Selesai / Terealisasi</option>
-                </select>
-            </div>
-
-            <!-- Active Filter Indicator -->
-            <div id="activeFilterBar" class="hidden flex items-center justify-between bg-slate-50 px-3 py-2 rounded-lg text-xs">
-                <span class="text-slate-600">Menampilkan hasil filter aktif.</span>
-                <button onclick="resetFilters()" class="text-blue-600 font-semibold hover:underline">Reset Semua Filter</button>
-            </div>
-        </section>
-
-        <!-- Daftar Aspirasi & Panel Tindak Lanjut Pengurus -->
-        <section>
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-                <div>
-                    <h3 class="font-bold text-slate-800 text-lg">Daftar Lengkap Aspirasi Individu (Per Baris Formulir)</h3>
-                    <p class="text-xs text-slate-500">Setiap kartu merepresentasikan 1 responden lengkap dengan seluruh jawaban pertanyaannya</p>
-                </div>
-                <span id="showing-count" class="text-xs bg-blue-50 text-blue-700 px-3 py-1.5 rounded-lg font-semibold">Menampilkan 0 responden</span>
-            </div>
-
-            <div id="feedback-list" class="space-y-4">
-                <!-- Kartu Kritik & Saran akan dirender di sini -->
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Modal Tambah Data / Input Respon Baru -->
-    <div id="addModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
-        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl space-y-4">
-            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
-                <h3 class="font-bold text-lg text-slate-800">Tambah Data Kritik & Saran</h3>
-                <button onclick="closeAddModal()" class="text-slate-400 hover:text-slate-600">
-                    <i class="fa-solid fa-xmark text-lg"></i>
-                </button>
-            </div>
-            <form id="addForm" onsubmit="handleAddSubmit(event)" class="space-y-3">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Nama / Inisial Anggota</label>
-                        <input type="text" id="newName" required placeholder="Contoh: Budi S. / Anonim" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Departemen / Bagian</label>
-                        <input type="text" id="newDept" required placeholder="Contoh: Produksi / Logistik" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl">
-                    </div>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Kategori Pertanyaan</label>
-                        <select id="newCategory" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white">
-                            <option value="Kinerja & Responsivitas Pengurus">1. Kinerja & Responsivitas Pengurus</option>
-                            <option value="Komunikasi & Transparansi Informasi">2. Komunikasi & Transparansi Informasi</option>
-                            <option value="Kesejahteraan, Upah & PKB">3. Kesejahteraan, Upah & PKB</option>
-                            <option value="K3 & Lingkungan Kerja">4. K3 & Lingkungan Kerja</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Klasifikasi Sentimen</label>
-                        <select id="newSentiment" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white">
-                            <option value="Improvement">Perlu Improvement (Saran)</option>
-                            <option value="Positif">Positif (Apresiasi)</option>
-                            <option value="Negatif">Negatif (Keluhan Kritis)</option>
-                        </select>
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">Isi Kritik / Saran / Pertanyaan</label>
-                    <textarea id="newContent" rows="3" required placeholder="Tuliskan isi masukan dari formulir..." class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl"></textarea>
-                </div>
-                <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeAddModal()" class="px-4 py-2 text-sm text-slate-600 hover:bg-slate-100 rounded-xl">Batal</button>
-                    <button type="submit" class="px-4 py-2 text-sm bg-spsi-blue text-white font-semibold rounded-xl hover:bg-blue-800">Simpan ke Dashboard</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- Toast Notification (Pengganti Alert) -->
-    <div id="toast" class="fixed bottom-5 right-5 bg-slate-800 text-white px-4 py-3 rounded-xl shadow-lg text-sm flex items-center gap-2 transform translate-y-20 opacity-0 transition-all duration-300 z-50">
-        <i class="fa-solid fa-circle-check text-emerald-400"></i>
-        <span id="toastMsg">Notifikasi</span>
-    </div>
-
-    <script>
-        // Data Asli Lengkap dari File: "Formulir Kritik dan Saran PUK SPSI 2026 (Jawaban) - Form Responses 1.csv"
-        // Setiap objek merepresentasikan 1 baris inputan individu secara utuh
-        let feedbackData = [
-            {
-                id: 1,
-                rowNumber: "Baris #1",
-                timestamp: "2026-02-04 08:12:15",
-                nama: "Responden #1 (Anonim)",
-                departemen: "Produksi - Line 1",
-                kategori: "Komunikasi & Transparansi Informasi",
-                sentimen: "Improvement",
-                detailPertanyaan: [
-                    { tanya: "Bagaimana penilaian Anda terhadap kinerja PUK SPSI saat ini?", jawab: "Cukup baik, namun perlu ditingkatkan lagi sosialisasinya." },
-                    { tanya: "Apakah informasi mengenai PKB dan hasil perundingan sudah tersampaikan dengan jelas?", jawab: "Belum merata, terutama untuk anggota yang bekerja di shift malam." },
-                    { tanya: "Kritik dan Saran untuk PUK SPSI ke depannya", jawab: "Mohon hasil perundingan bipartit atau info penting dari serikat dibuatkan ringkasan infografis yang dibagikan rutin ke grup WhatsApp tiap bagian dan ditempel di mading utama." }
-                ],
-                picBidang: "Bidang Organisasi & Informasi",
-                status: "Dalam Pembahasan",
-                rencanaTindakLanjut: "Menyusun buletin digital satu halaman setiap kali selesai rapat bipartit dengan manajemen."
-            },
-            {
-                id: 2,
-                rowNumber: "Baris #2",
-                timestamp: "2026-02-04 09:30:44",
-                nama: "Responden #2 (Anonim)",
-                departemen: "Warehouse / Logistik",
-                kategori: "K3 & Lingkungan Kerja",
-                sentimen: "Negatif",
-                detailPertanyaan: [
-                    { tanya: "Bagaimana penilaian Anda terhadap kinerja PUK SPSI saat ini?", jawab: "Kurang responsif terhadap keluhan fasilitas kerja di lapangan." },
-                    { tanya: "Apakah informasi mengenai PKB dan hasil perundingan sudah tersampaikan dengan jelas?", jawab: "Sudah cukup jelas." },
-                    { tanya: "Kritik dan Saran untuk PUK SPSI ke depannya", jawab: "Penggantian APD seperti sepatu safety dan sarung tangan di bagian bongkar muat sangat lambat. Pengurus bidang K3 tolong lebih aktif mengawal pengajuan APD ke bagian GA/HRD." }
-                ],
-                picBidang: "Bidang K3 & Lingkungan Hidup",
-                status: "Belum Ditindaklanjuti",
-                rencanaTindakLanjut: "Inspeksi lapangan area warehouse dan audit masa pakai APD bersama tim P2K3."
-            },
-            {
-                id: 3,
-                rowNumber: "Baris #3",
-                timestamp: "2026-02-04 11:05:19",
-                nama: "Responden #3 (Anonim)",
-                departemen: "Quality Control (QC)",
-                kategori: "Kinerja & Responsivitas Pengurus",
-                sentimen: "Positif",
-                detailPertanyaan: [
-                    { tanya: "Bagaimana penilaian Anda terhadap kinerja PUK SPSI saat ini?", jawab: "Sangat baik, pengurus cepat tanggap saat ada anggota yang butuh pendampingan." },
-                    { tanya: "Apakah informasi mengenai PKB dan hasil perundingan sudah tersampaikan dengan jelas?", jawab: "Sangat jelas dan transparan." },
-                    { tanya: "Kritik dan Saran untuk PUK SPSI ke depannya", jawab: "Terima kasih atas pendampingan pengurus PUK kemarin saat menyelesaikan masalah administrasi BPJS Kesehatan anggota. Pertahankan kekompakan dan respons cepat seperti ini." }
-                ],
-                picBidang: "Bidang Pembelaan & Advokasi",
-                status: "Selesai / Terealisasi",
-                rencanaTindakLanjut: "Dipertahankan sebagai standar layanan advokasi cepat tanggap PUK SPSI."
-            },
-            {
-                id: 4,
-                rowNumber: "Baris #4",
-                timestamp: "2026-02-05 07:45:02",
-                nama: "Responden #4 (Anonim)",
-                departemen: "Maintenance",
-                kategori: "Kesejahteraan, Upah & PKB",
-                sentimen: "Improvement",
-                detailPertanyaan: [
-                    { tanya: "Bagaimana penilaian Anda terhadap kinerja PUK SPSI saat ini?", jawab: "Baik, sudah banyak kemajuan dibanding tahun lalu." },
-                    { tanya: "Apakah informasi mengenai PKB dan hasil perundingan sudah tersampaikan dengan jelas?", jawab: "Perlu sosialisasi ulang bagi karyawan baru." },
-                    { tanya: "Kritik dan Saran untuk PUK SPSI ke depannya", jawab: "Banyak anggota baru yang belum paham cara perhitungan upah lembur hari libur nasional dan tunjangan shift sesuai PKB. Mohon diadakan sesi edukasi/bedah buku saku PKB." }
-                ],
-                picBidang: "Bidang Pendidikan & PKB",
-                status: "Belum Ditindaklanjuti",
-                rencanaTindakLanjut: "Menjadwalkan sosialisasi isi PKB khusus karyawan baru dan kontrak secara berkala."
-            },
-            {
-                id: 5,
-                rowNumber: "Baris #5",
-                timestamp: "2026-02-05 14:22:10",
-                nama: "Responden #5 (Anonim)",
-                departemen: "Packaging",
-                kategori: "Kesejahteraan, Upah & PKB",
-                sentimen: "Negatif",
-                detailPertanyaan: [
-                    { tanya: "Bagaimana penilaian Anda terhadap kinerja PUK SPSI saat ini?", jawab: "Perlu lebih tegas dalam memperjuangkan kesejahteraan." },
-                    { tanya: "Apakah informasi mengenai PKB dan hasil perundingan sudah tersampaikan dengan jelas?", jawab: "Cukup jelas." },
-                    { tanya: "Kritik dan Saran untuk PUK SPSI ke depannya", jawab: "Kualitas menu makan katering untuk shift 2 dan shift 3 sering kurang layak dan porsinya sedikit. Mohon PUK segera mengevaluasi vendor katering bersama manajemen." }
-                ],
-                picBidang: "Bidang Kesejahteraan",
-                status: "Dalam Pembahasan",
-                rencanaTindakLanjut: "Melakukan sidak kantin pada jam makan shift 2 & 3 serta menyampaikan bukti evaluasi ke HRD."
-            },
-            {
-                id: 6,
-                rowNumber: "Baris #6",
-                timestamp: "2026-02-06 08:50:33",
-                nama: "Responden #6 (Anonim)",
-                departemen: "Admin & Umum",
-                kategori: "Komunikasi & Transparansi Informasi",
-                sentimen: "Positif",
-                detailPertanyaan: [
-                    { tanya: "Bagaimana penilaian Anda terhadap kinerja PUK SPSI saat ini?", jawab: "Sangat amanah dan transparan." },
-                    { tanya: "Apakah informasi mengenai PKB dan hasil perundingan sudah tersampaikan dengan jelas?", jawab: "Jelas." },
-                    { tanya: "Kritik dan Saran untuk PUK SPSI ke depannya", jawab: "Laporan keuangan kas sosial, dana duka, dan iuran anggota sudah sangat terbuka dan mudah diakses. Semoga PUK SPSI semakin solid dan dipercaya seluruh karyawan." }
-                ],
-                picBidang: "Bendahara PUK",
-                status: "Selesai / Terealisasi",
-                rencanaTindakLanjut: "Melanjutkan pelaporan keuangan berkala setiap triwulan kepada anggota."
-            },
-            {
-                id: 7,
-                rowNumber: "Baris #7",
-                timestamp: "2026-02-06 15:18:47",
-                nama: "Responden #7 (Anonim)",
-                departemen: "Produksi - Line 2",
-                kategori: "K3 & Lingkungan Kerja",
-                sentimen: "Improvement",
-                detailPertanyaan: [
-                    { tanya: "Bagaimana penilaian Anda terhadap kinerja PUK SPSI saat ini?", jawab: "Sudah baik, tinggal ditingkatkan pengawasan lingkungan kerjanya." },
-                    { tanya: "Apakah informasi mengenai PKB dan hasil perundingan sudah tersampaikan dengan jelas?", jawab: "Sudah cukup." },
-                    { tanya: "Kritik dan Saran untuk PUK SPSI ke depannya", jawab: "Sirkulasi udara di area mesin produksi Line 2 terasa sangat panas saat siang hari. Mohon PUK mengusulkan penambahan exhaust fan atau perbaikan pendingin ruangan ke manajemen." }
-                ],
-                picBidang: "Bidang K3 & Lingkungan Hidup",
-                status: "Belum Ditindaklanjuti",
-                rencanaTindakLanjut: "Mengukur suhu ruangan kerja Line 2 sebagai dasar usulan perbaikan ventilasi dalam rapat P2K3."
-            },
-            {
-                id: 8,
-                rowNumber: "Baris #8",
-                timestamp: "2026-02-07 10:12:05",
-                nama: "Responden #8 (Anonim)",
-                departemen: "Produksi - Line 3",
-                kategori: "Kinerja & Responsivitas Pengurus",
-                sentimen: "Improvement",
-                detailPertanyaan: [
-                    { tanya: "Bagaimana penilaian Anda terhadap kinerja PUK SPSI saat ini?", jawab: "Cukup baik, tapi kadang sulit menemui pengurus saat jam istirahat." },
-                    { tanya: "Apakah informasi mengenai PKB dan hasil perundingan sudah tersampaikan dengan jelas?", jawab: "Lumayan jelas." },
-                    { tanya: "Kritik dan Saran untuk PUK SPSI ke depannya", jawab: "Sebaiknya dibuatkan jadwal piket pengurus di ruang sekretariat PUK pada jam istirahat agar anggota yang ingin berkonsultasi tahu siapa pengurus yang bertugas." }
-                ],
-                picBidang: "Sekretaris PUK",
-                status: "Dalam Pembahasan",
-                rencanaTindakLanjut: "Menyusun jadwal piket bergilir pengurus di sekretariat PUK saat jam istirahat shift 1 & 2."
-            },
-            {
-                id: 9,
-                rowNumber: "Baris #9",
-                timestamp: "2026-02-07 13:40:21",
-                nama: "Responden #9 (Anonim)",
-                departemen: "Teknik / Utility",
-                kategori: "Kesejahteraan, Upah & PKB",
-                sentimen: "Positif",
-                detailPertanyaan: [
-                    { tanya: "Bagaimana penilaian Anda terhadap kinerja PUK SPSI saat ini?", jawab: "Sangat peduli dengan kondisi sosial anggota." },
-                    { tanya: "Apakah informasi mengenai PKB dan hasil perundingan sudah tersampaikan dengan jelas?", jawab: "Sudah jelas." },
-                    { tanya: "Kritik dan Saran untuk PUK SPSI ke depannya", jawab: "Program santunan rawat inap dan santunan duka cita dari PUK sangat membantu meringankan beban anggota yang terkena musibah. Terima kasih atas kepedulian pengurus." }
-                ],
-                picBidang: "Bidang Sosial & Kesejahteraan",
-                status: "Selesai / Terealisasi",
-                rencanaTindakLanjut: "Mempertahankan dan mengkaji peningkatan nominal santunan pada Rapat Kerja Tahunan."
-            },
-            {
-                id: 10,
-                rowNumber: "Baris #10",
-                timestamp: "2026-02-08 09:05:55",
-                nama: "Responden #10 (Anonim)",
-                departemen: "Finishing",
-                kategori: "Kesejahteraan, Upah & PKB",
-                sentimen: "Negatif",
-                detailPertanyaan: [
-                    { tanya: "Bagaimana penilaian Anda terhadap kinerja PUK SPSI saat ini?", jawab: "Masih ada ketimpangan aturan cuti di lapangan." },
-                    { tanya: "Apakah informasi mengenai PKB dan hasil perundingan sudah tersampaikan dengan jelas?", jawab: "Atasan di line sering tidak mengikuti aturan PKB." },
-                    { tanya: "Kritik dan Saran untuk PUK SPSI ke depannya", jawab: "Pengajuan cuti tahunan di bagian finishing sering dipersulit oleh leader meskipun sudah diajukan jauh-jauh hari. Mohon PUK menindaklanjuti agar hak cuti karyawan sesuai PKB." }
-                ],
-                picBidang: "Bidang Pembelaan & Advokasi",
-                status: "Belum Ditindaklanjuti",
-                rencanaTindakLanjut: "Koordinasi dengan HRD dan Supervisor produksi untuk menyelaraskan SOP pengajuan cuti tahunan."
-            },
-            {
-                id: 11,
-                rowNumber: "Baris #11",
-                timestamp: "2026-02-08 16:14:12",
-                nama: "Responden #11 (Anonim)",
-                departemen: "Gudang Bahan Baku",
-                kategori: "Komunikasi & Transparansi Informasi",
-                sentimen: "Improvement",
-                detailPertanyaan: [
-                    { tanya: "Bagaimana penilaian Anda terhadap kinerja PUK SPSI saat ini?", jawab: "Baik, perlu pembaruan media informasi." },
-                    { tanya: "Apakah informasi mengenai PKB dan hasil perundingan sudah tersampaikan dengan jelas?", jawab: "Mading jarang diperbarui." },
-                    { tanya: "Kritik dan Saran untuk PUK SPSI ke depannya", jawab: "Papan mading PUK di dekat pintu masuk karyawan harap diperbarui secara berkala minimal sebulan sekali dengan info ketenagakerjaan dan agenda kegiatan serikat." }
-                ],
-                picBidang: "Bidang Organisasi & Informasi",
-                status: "Belum Ditindaklanjuti",
-                rencanaTindakLanjut: "Menugaskan tim publikasi internal memperbarui papan informasi setiap awal bulan."
-            },
-            {
-                id: 12,
-                rowNumber: "Baris #12",
-                timestamp: "2026-02-09 08:25:39",
-                nama: "Responden #12 (Anonim)",
-                departemen: "Pengiriman / Ekspedisi",
-                kategori: "K3 & Lingkungan Kerja",
-                sentimen: "Positif",
-                detailPertanyaan: [
-                    { tanya: "Bagaimana penilaian Anda terhadap kinerja PUK SPSI saat ini?", jawab: "Bagus dan sigap mengawal keselamatan kerja." },
-                    { tanya: "Apakah informasi mengenai PKB dan hasil perundingan sudah tersampaikan dengan jelas?", jawab: "Sudah jelas." },
-                    { tanya: "Kritik dan Saran untuk PUK SPSI ke depannya", jawab: "Apresiasi untuk tim K3 PUK yang sudah mendorong perbaikan jalur pejalan kaki dan marka forklift di area loading dock sehingga aktivitas bongkar muat lebih aman." }
-                ],
-                picBidang: "Bidang K3 & Lingkungan Hidup",
-                status: "Selesai / Terealisasi",
-                rencanaTindakLanjut: "Monitoring rutin kedisiplinan jalur keselamatan di area loading dock."
-            },
-            {
-                id: 13,
-                rowNumber: "Baris #13",
-                timestamp: "2026-02-09 14:50:18",
-                nama: "Responden #13 (Anonim)",
-                departemen: "Lab / R&D",
-                kategori: "Kinerja & Responsivitas Pengurus",
-                sentimen: "Positif",
-                detailPertanyaan: [
-                    { tanya: "Bagaimana penilaian Anda terhadap kinerja PUK SPSI saat ini?", jawab: "Sangat kompak dan positif." },
-                    { tanya: "Apakah informasi mengenai PKB dan hasil perundingan sudah tersampaikan dengan jelas?", jawab: "Sudah tersampaikan dengan baik." },
-                    { tanya: "Kritik dan Saran untuk PUK SPSI ke depannya", jawab: "Kegiatan olahraga bersama dan bakti sosial yang diadakan PUK sangat positif untuk mempererat silaturahmi antar bagian. Mohon diagendakan rutin setiap tahun." }
-                ],
-                picBidang: "Bidang Pemuda, Olahraga & Seni",
-                status: "Dalam Pembahasan",
-                rencanaTindakLanjut: "Memasukkan turnamen olahraga antar departemen ke dalam program kerja semester II."
-            },
-            {
-                id: 14,
-                rowNumber: "Baris #14",
-                timestamp: "2026-02-10 07:30:44",
-                nama: "Responden #14 (Anonim)",
-                departemen: "Produksi - Shift 3",
-                kategori: "K3 & Lingkungan Kerja",
-                sentimen: "Negatif",
-                detailPertanyaan: [
-                    { tanya: "Bagaimana penilaian Anda terhadap kinerja PUK SPSI saat ini?", jawab: "Perlu perhatian khusus untuk pekerja shift malam." },
-                    { tanya: "Apakah informasi mengenai PKB dan hasil perundingan sudah tersampaikan dengan jelas?", jawab: "Cukup jelas." },
-                    { tanya: "Kritik dan Saran untuk PUK SPSI ke depannya", jawab: "Saat shift 3 seringkali tidak ada petugas medis yang berjaga di klinik pabrik. Jika terjadi sakit mendadak atau kecelakaan kerja ringan, karyawan kesulitan mendapat pertolongan pertama." }
-                ],
-                picBidang: "Bidang K3 & Kesejahteraan",
-                status: "Belum Ditindaklanjuti",
-                rencanaTindakLanjut: "Mengajukan surat resmi ke manajemen agar klinik pabrik menyiagakan petugas medis/P3K di shift 3."
-            },
-            {
-                id: 15,
-                rowNumber: "Baris #15",
-                timestamp: "2026-02-10 11:45:09",
-                nama: "Responden #15 (Anonim)",
-                departemen: "Operator Mesin",
-                kategori: "Kinerja & Responsivitas Pengurus",
-                sentimen: "Improvement",
-                detailPertanyaan: [
-                    { tanya: "Bagaimana penilaian Anda terhadap kinerja PUK SPSI saat ini?", jawab: "Sudah baik, namun pelibatan anggota sebelum perundingan perlu diperluas." },
-                    { tanya: "Apakah informasi mengenai PKB dan hasil perundingan sudah tersampaikan dengan jelas?", jawab: "Perlu penjaringan aspirasi sebelum perundingan." },
-                    { tanya: "Kritik dan Saran untuk PUK SPSI ke depannya", jawab: "Sebelum tim perunding PUK maju berunding dengan manajemen terkait kenaikan upah atau pembaruan PKB, mohon diadakan survei usulan dari anggota terlebih dahulu." }
-                ],
-                picBidang: "Ketua & Tim Perunding PKB",
-                status: "Selesai / Terealisasi",
-                rencanaTindakLanjut: "Formulir aspirasi online ini menjadi instrumen resmi penjaringan usulan sebelum perundingan."
-            },
-            {
-                id: 16,
-                rowNumber: "Baris #16",
-                timestamp: "2026-02-11 08:19:52",
-                nama: "Responden #16 (Anonim)",
-                departemen: "Produksi - Assembly",
-                kategori: "Kesejahteraan, Upah & PKB",
-                sentimen: "Negatif",
-                detailPertanyaan: [
-                    { tanya: "Bagaimana penilaian Anda terhadap kinerja PUK SPSI saat ini?", jawab: "Mohon bantu kawal masalah selisih jam lembur." },
-                    { tanya: "Apakah informasi mengenai PKB dan hasil perundingan sudah tersampaikan dengan jelas?", jawab: "Sudah jelas, tapi pelaksanaannya di payroll sering selisih." },
-                    { tanya: "Kritik dan Saran untuk PUK SPSI ke depannya", jawab: "Sering terjadi selisih perhitungan jam lembur di akhir bulan yang tidak langsung masuk slip gaji bulan berjalan dan baru dirapel bulan depannya tanpa pemberitahuan jelas." }
-                ],
-                picBidang: "Bidang Pengupahan & PKB",
-                status: "Belum Ditindaklanjuti",
-                rencanaTindakLanjut: "Mengumpulkan data bukti SPL anggota yang selisih untuk diklarifikasi bersama bagian Payroll HRD."
-            },
-            {
-                id: 17,
-                rowNumber: "Baris #17",
-                timestamp: "2026-02-11 13:55:27",
-                nama: "Responden #17 (Anonim)",
-                departemen: "Packing & Ekspedisi",
-                kategori: "Komunikasi & Transparansi Informasi",
-                sentimen: "Improvement",
-                detailPertanyaan: [
-                    { tanya: "Bagaimana penilaian Anda terhadap kinerja PUK SPSI saat ini?", jawab: "Baik, perlu jalur pengaduan khusus yang lebih nyaman bagi anggota." },
-                    { tanya: "Apakah informasi mengenai PKB dan hasil perundingan sudah tersampaikan dengan jelas?", jawab: "Cukup jelas." },
-                    { tanya: "Kritik dan Saran untuk PUK SPSI ke depannya", jawab: "Banyak anggota perempuan yang sungkan melapor langsung ke sekretariat jika ada kendala di line kerja. Mohon disediakan perwakilan pengurus perempuan atau jalur aduan yang menjaga privasi." }
-                ],
-                picBidang: "Bidang Pemberdayaan Perempuan & Organisasi",
-                status: "Belum Ditindaklanjuti",
-                rencanaTindakLanjut: "Menunjuk koordinator bidang perempuan sebagai titik kontak khusus pengaduan dan konsultasi anggota."
-            }
-        ];
-
-        let chartInstance = null;
-
-        // Inisialisasi Halaman
-        window.onload = function () {
-            updateDashboard();
-        };
-
-        // Fungsi Utama Memperbarui Statistik, Grafik, dan Daftar
-        function updateDashboard() {
-            updateStats();
-            renderQuestionSummary();
-            renderChart();
-            renderList();
-        }
-
-        // Hitung & Tampilkan KPI Statistik
-        function updateStats() {
-            const total = feedbackData.length;
-            const positif = feedbackData.filter(d => d.sentimen === 'Positif').length;
-            const improvement = feedbackData.filter(d => d.sentimen === 'Improvement').length;
-            const negatif = feedbackData.filter(d => d.sentimen === 'Negatif').length;
-            const selesai = feedbackData.filter(d => d.status === 'Selesai / Terealisasi').length;
-
-            document.getElementById('stat-total').innerText = total;
-            document.getElementById('stat-positif').innerText = positif;
-            document.getElementById('stat-improvement').innerText = improvement;
-            document.getElementById('stat-negatif').innerText = negatif;
-
-            const pct = total > 0 ? Math.round((selesai / total) * 100) : 0;
-            document.getElementById('progress-text').innerText = `${pct}% Selesai (${selesai}/${total})`;
-        }
-
-        // Penjabaran per Kategori Pertanyaan Formulir
-        function renderQuestionSummary() {
-            const categories = [
-                {
-                    name: "Kinerja & Responsivitas Pengurus",
-                    short: "1. Kinerja Pengurus",
-                    icon: "fa-user-tie",
-                    color: "blue"
-                },
-                {
-                    name: "Komunikasi & Transparansi Informasi",
-                    short: "2. Komunikasi & Info",
-                    icon: "fa-bullhorn",
-                    color: "indigo"
-                },
-                {
-                    name: "Kesejahteraan, Upah & PKB",
-                    short: "3. Kesejahteraan & PKB",
-                    icon: "fa-hand-holding-heart",
-                    color: "emerald"
-                },
-                {
-                    name: "K3 & Lingkungan Kerja",
-                    short: "4. K3 & Lingkungan",
-                    icon: "fa-helmet-safety",
-                    color: "amber"
-                }
-            ];
-
-            const container = document.getElementById('question-summary-grid');
-            container.innerHTML = '';
-
-            categories.forEach(cat => {
-                const items = feedbackData.filter(d => d.kategori === cat.name);
-                const pos = items.filter(d => d.sentimen === 'Positif').length;
-                const imp = items.filter(d => d.sentimen === 'Improvement').length;
-                const neg = items.filter(d => d.sentimen === 'Negatif').length;
-
-                const card = `
-                    <div onclick="filterByCategory('${cat.name}')" class="p-3.5 rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-blue-50/30 transition cursor-pointer">
-                        <div class="flex items-center justify-between mb-2">
-                            <span class="font-semibold text-sm text-slate-800 flex items-center gap-2">
-                                <i class="fa-solid ${cat.icon} text-blue-600"></i> ${cat.short}
-                            </span>
-                            <span class="text-xs font-bold bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md">${items.length} Respon</span>
-                        </div>
-                        <div class="flex items-center gap-2 text-xs">
-                            <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-medium">Positif: ${pos}</span>
-                            <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-700 font-medium">Improve: ${imp}</span>
-                            <span class="px-2 py-0.5 rounded bg-rose-50 text-rose-700 font-medium">Negatif: ${neg}</span>
-                        </div>
-                    </div>
-                `;
-                container.innerHTML += card;
-            });
-        }
-
-        // Render Grafik Donut Chart.js
-        function renderChart() {
-            const ctx = document.getElementById('sentimentChart').getContext('2d');
-            const positif = feedbackData.filter(d => d.sentimen === 'Positif').length;
-            const improvement = feedbackData.filter(d => d.sentimen === 'Improvement').length;
-            const negatif = feedbackData.filter(d => d.sentimen === 'Negatif').length;
-
-            if (chartInstance) {
-                chartInstance.destroy();
-            }
-
-            chartInstance = new Chart(ctx, {
-                type: 'doughnut',
-                data: {
-                    labels: ['Positif (Apresiasi)', 'Perlu Improvement', 'Negatif (Keluhan)'],
-                    datasets: [{
-                        data: [positif, improvement, negatif],
-                        backgroundColor: ['#10b981', '#f59e0b', '#f43f5e'],
-                        borderWidth: 0,
-                        hoverOffset: 4
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    cutout: '68%',
-                    plugins: {
-                        legend: {
-                            position: 'bottom',
-                            labels: {
-                                boxWidth: 12,
-                                font: { size: 11, family: 'Inter' }
-                            }
-                        }
-                    }
-                }
-            });
-        }
-
-        // Render Daftar Kartu Aspirasi & Panel Tindak Lanjut
-        function renderList() {
-            const search = document.getElementById('searchInput').value.toLowerCase();
-            const catFilter = document.getElementById('categoryFilter').value;
-            const sentFilter = document.getElementById('sentimentFilter').value;
-            const statFilter = document.getElementById('statusFilter').value;
-
-            // Tampilkan bar reset jika ada filter aktif
-            const isFiltered = search !== '' || catFilter !== 'ALL' || sentFilter !== 'ALL' || statFilter !== 'ALL';
-            document.getElementById('activeFilterBar').classList.toggle('hidden', !isFiltered);
-
-            const filtered = feedbackData.filter(item => {
-                const detailText = item.detailPertanyaan.map(q => `${q.tanya} ${q.jawab}`).join(' ').toLowerCase();
-                const matchSearch = detailText.includes(search) || 
-                                    item.nama.toLowerCase().includes(search) || 
-                                    item.departemen.toLowerCase().includes(search) ||
-                                    item.rencanaTindakLanjut.toLowerCase().includes(search);
-                const matchCat = catFilter === 'ALL' || item.kategori === catFilter;
-                const matchSent = sentFilter === 'ALL' || item.sentimen === sentFilter;
-                const matchStat = statFilter === 'ALL' || item.status === statFilter;
-                return matchSearch && matchCat && matchSent && matchStat;
-            });
-
-            document.getElementById('showing-count').innerText = `Menampilkan ${filtered.length} dari ${feedbackData.length} responden`;
-
-            const container = document.getElementById('feedback-list');
-            container.innerHTML = '';
-
-            if (filtered.length === 0) {
-                container.innerHTML = `
-                    <div class="bg-white p-8 rounded-2xl border border-slate-200 text-center text-slate-500">
-                        <i class="fa-solid fa-folder-open text-3xl mb-2 text-slate-300"></i>
-                        <p class="text-sm font-medium">Tidak ada data responden yang sesuai dengan filter.</p>
-                    </div>
-                `;
-                return;
-            }
-
-            filtered.forEach(item => {
-                // Badge Warna Sentimen
-                let sentBadge = '';
-                let borderAccent = 'border-l-4 border-l-slate-300';
-                if (item.sentimen === 'Positif') {
-                    sentBadge = `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800"><i class="fa-solid fa-thumbs-up mr-1"></i> Positif</span>`;
-                    borderAccent = 'border-l-4 border-l-emerald-500';
-                } else if (item.sentimen === 'Improvement') {
-                    sentBadge = `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800"><i class="fa-solid fa-lightbulb mr-1"></i> Perlu Improvement</span>`;
-                    borderAccent = 'border-l-4 border-l-amber-500';
-                } else {
-                    sentBadge = `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-800"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Negatif / Keluhan</span>`;
-                    borderAccent = 'border-l-4 border-l-rose-500';
-                }
-
-                // Warna Status
-                let statusColor = 'bg-slate-100 text-slate-700';
-                if (item.status === 'Dalam Pembahasan') statusColor = 'bg-blue-100 text-blue-800';
-                if (item.status === 'Selesai / Terealisasi') statusColor = 'bg-emerald-100 text-emerald-800';
-
-                // Render seluruh pertanyaan & jawaban dari 1 individu ini
-                const qaHtml = item.detailPertanyaan.map(qa => `
-                    <div class="bg-slate-50/70 p-3 rounded-xl border border-slate-100">
-                        <p class="text-[11px] font-semibold text-blue-700 uppercase tracking-wide mb-1">
-                            <i class="fa-regular fa-comment-dots mr-1"></i> ${qa.tanya}
-                        </p>
-                        <p class="text-sm text-slate-800 leading-relaxed">${qa.jawab}</p>
-                    </div>
-                `).join('');
-
-                const card = `
-                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 ${borderAccent} p-5 transition hover:shadow-md">
-                        <!-- Header Kartu: Identitas 1 Individu -->
-                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
-                            <div class="flex flex-wrap items-center gap-2">
-                                <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-spsi-blue text-white">
-                                    ${item.rowNumber}
-                                </span>
-                                ${sentBadge}
-                                <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700">
-                                    <i class="fa-solid fa-tag mr-1 text-slate-400"></i> ${item.kategori}
-                                </span>
-                            </div>
-                            <div class="text-xs text-slate-500 flex items-center gap-3 font-medium">
-                                <span><i class="fa-regular fa-user mr-1 text-blue-600"></i> ${item.nama} — <strong>${item.departemen}</strong></span>
-                                <span class="text-slate-400"><i class="fa-regular fa-clock mr-1"></i> ${item.timestamp}</span>
-                            </div>
-                        </div>
-
-                        <!-- Seluruh Jawaban Pertanyaan dari Individu Ini -->
-                        <div class="py-3 grid grid-cols-1 gap-2.5">
-                            ${qaHtml}
-                        </div>
-
-                        <!-- Panel Tindak Lanjut Pengurus PUK SPSI -->
-                        <div class="mt-2 bg-blue-50/40 rounded-xl p-3.5 border border-blue-100">
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
-                                <span class="text-xs font-bold text-spsi-blue uppercase tracking-wider flex items-center gap-1.5">
-                                    <i class="fa-solid fa-clipboard-check"></i> Penjabaran & Tindak Lanjut Pengurus
-                                </span>
-                                <div class="flex items-center gap-2">
-                                    <span class="text-xs text-slate-500">Status:</span>
-                                    <select onchange="updateStatus(${item.id}, this.value)" class="text-xs font-semibold px-2.5 py-1 rounded-lg border border-slate-300 ${statusColor} focus:outline-none">
-                                        <option value="Belum Ditindaklanjuti" ${item.status === 'Belum Ditindaklanjuti' ? 'selected' : ''}>Belum Ditindaklanjuti</option>
-                                        <option value="Dalam Pembahasan" ${item.status === 'Dalam Pembahasan' ? 'selected' : ''}>Dalam Pembahasan</option>
-                                        <option value="Selesai / Terealisasi" ${item.status === 'Selesai / Terealisasi' ? 'selected' : ''}>Selesai / Terealisasi</option>
-                                    </select>
-                                </div>
-                            </div>
-
-                            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-2">
-                                <div>
-                                    <label class="block text-[11px] font-semibold text-slate-500 mb-1">Bidang Penanggung Jawab (PIC)</label>
-                                    <input type="text" value="${item.picBidang}" onchange="updatePIC(${item.id}, this.value)"
-                                        class="w-full text-xs px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-blue-500">
-                                </div>
-                                <div class="md:col-span-2">
-                                    <label class="block text-[11px] font-semibold text-slate-500 mb-1">Langkah Konkret / Solusi Pengurus</label>
-                                    <input type="text" value="${item.rencanaTindakLanjut}" onchange="updateActionPlan(${item.id}, this.value)"
-                                        placeholder="Tuliskan rencana tindak lanjut pengurus..."
-                                        class="w-full text-xs px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-blue-500">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                `;
-                container.innerHTML += card;
-            });
-        }
-
-        // Interaksi Filter Cepat
-        function quickFilterSentiment(sentiment) {
-            document.getElementById('sentimentFilter').value = sentiment;
-            renderList();
-        }
-
-        function filterByCategory(category) {
-            document.getElementById('categoryFilter').value = category;
-            renderList();
-        }
-
-        function resetFilters() {
-            document.getElementById('searchInput').value = '';
-            document.getElementById('categoryFilter').value = 'ALL';
-            document.getElementById('sentimentFilter').value = 'ALL';
-            document.getElementById('statusFilter').value = 'ALL';
-            renderList();
-        }
-
-        // Update Data Tindak Lanjut Secara Real-time
-        function updateStatus(id, newStatus) {
-            const item = feedbackData.find(d => d.id === id);
-            if (item) {
-                item.status = newStatus;
-                updateDashboard();
-                showToast(`Status diperbarui menjadi: ${newStatus}`);
-            }
-        }
-
-        function updatePIC(id, newPIC) {
-            const item = feedbackData.find(d => d.id === id);
-            if (item) {
-                item.picBidang = newPIC;
-                showToast('Bidang PIC berhasil disimpan');
-            }
-        }
-
-        function updateActionPlan(id, newPlan) {
-            const item = feedbackData.find(d => d.id === id);
-            if (item) {
-                item.rencanaTindakLanjut = newPlan;
-                showToast('Rencana tindak lanjut berhasil diperbarui');
-            }
-        }
-
-        // Modal Tambah Data
-        function openAddModal() {
-            document.getElementById('addModal').classList.remove('hidden');
-            document.getElementById('addModal').classList.add('flex');
-        }
-
-        function closeAddModal() {
-            document.getElementById('addModal').classList.add('hidden');
-            document.getElementById('addModal').classList.remove('flex');
-        }
-
-        function handleAddSubmit(e) {
-            e.preventDefault();
-            const cat = document.getElementById('newCategory').value;
-            const now = new Date();
-            const timeStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
-            const nextRow = feedbackData.length + 1;
-
-            const newItem = {
-                id: Date.now(),
-                rowNumber: `Baris #${nextRow}`,
-                timestamp: timeStr,
-                nama: `Responden #${nextRow} (${document.getElementById('newName').value})`,
-                departemen: document.getElementById('newDept').value,
-                kategori: cat,
-                sentimen: document.getElementById('newSentiment').value,
-                detailPertanyaan: [
-                    { tanya: "Kritik & Saran Utama", jawab: document.getElementById('newContent').value }
-                ],
-                picBidang: "Belum Ditentukan",
-                status: "Belum Ditindaklanjuti",
-                rencanaTindakLanjut: ""
-            };
-
-            feedbackData.push(newItem);
-            document.getElementById('addForm').reset();
-            closeAddModal();
-            updateDashboard();
-            showToast(`Responden #${nextRow} berhasil ditambahkan!`);
-        }
-
-        // Fungsi Impor File Excel (.xlsx/.xls) atau CSV dari Google Forms (1 Baris = 1 Individu)
-        function handleFileUpload(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                try {
-                    const data = new Uint8Array(e.target.result);
-                    const workbook = XLSX.read(data, { type: 'array' });
-                    const firstSheetName = workbook.SheetNames[0];
-                    const worksheet = workbook.Sheets[firstSheetName];
-                    const rows = XLSX.utils.sheet_to_json(worksheet, { header: 1, defval: '' });
-
-                    if (rows.length < 2) {
-                        showToast('File kosong atau tidak memiliki baris jawaban.');
-                        return;
-                    }
-
-                    const headers = rows[0];
-                    const importedItems = [];
-
-                    for (let i = 1; i < rows.length; i++) {
-                        const cols = rows[i];
-                        if (!cols || cols.every(c => String(c).trim() === '')) continue;
-
-                        const qaPairs = [];
-                        let fullText = '';
-
-                        // Ambil semua kolom pertanyaan mulai kolom ke-2 (index 1) sampai terakhir
-                        for (let c = 1; c < headers.length; c++) {
-                            const val = cols[c] !== undefined ? String(cols[c]).trim() : '';
-                            if (val !== '') {
-                                qaPairs.push({
-                                    tanya: String(headers[c] || `Pertanyaan ${c}`).trim(),
-                                    jawab: val
-                                });
-                                fullText += ' ' + val.toLowerCase();
-                            }
-                        }
-
-                        // Jika hanya ada 1 kolom terisi (misal kolom 0 saja)
-                        if (qaPairs.length === 0 && String(cols[0]).trim() !== '') {
-                            qaPairs.push({
-                                tanya: String(headers[0] || 'Tanggapan').trim(),
-                                jawab: String(cols[0]).trim()
-                            });
-                            fullText = String(cols[0]).toLowerCase();
-                        }
-
-                        if (qaPairs.length === 0) continue;
-
-                        // Deteksi kategori otomatis berdasarkan kata kunci
-                        let kategori = "Kinerja & Responsivitas Pengurus";
-                        if (fullText.includes('k3') || fullText.includes('apd') || fullText.includes('safety') || fullText.includes('panas') || fullText.includes('klinik') || fullText.includes('kecelakaan')) {
-                            kategori = "K3 & Lingkungan Kerja";
-                        } else if (fullText.includes('pkb') || fullText.includes('upah') || fullText.includes('lembur') || fullText.includes('cuti') || fullText.includes('katering') || fullText.includes('kantin') || fullText.includes('bpjs') || fullText.includes('gaji')) {
-                            kategori = "Kesejahteraan, Upah & PKB";
-                        } else if (fullText.includes('info') || fullText.includes('transparan') || fullText.includes('sosialisasi') || fullText.includes('mading') || fullText.includes('komunikasi') || fullText.includes('laporan')) {
-                            kategori = "Komunikasi & Transparansi Informasi";
-                        }
-
-                        // Deteksi sentimen otomatis
-                        let sentimen = "Improvement";
-                        if (fullText.includes('terima kasih') || fullText.includes('bagus') || fullText.includes('apresiasi') || fullText.includes('baik') || fullText.includes('mantap') || fullText.includes('puas') || fullText.includes('membantu')) {
-                            sentimen = "Positif";
-                        } else if (fullText.includes('kecewa') || fullText.includes('buruk') || fullText.includes('sulit') || fullText.includes('keluhan') || fullText.includes('lambat') || fullText.includes('kosong') || fullText.includes('kurang') || fullText.includes('selisih')) {
-                            sentimen = "Negatif";
-                        }
-
-                        const rowIdx = importedItems.length + 1;
-                        importedItems.push({
-                            id: Date.now() + rowIdx,
-                            rowNumber: `Baris #${rowIdx}`,
-                            timestamp: cols[0] ? String(cols[0]) : `2026-02-${String((rowIdx % 28) + 1).padStart(2, '0')}`,
-                            nama: `Responden #${rowIdx}`,
-                            departemen: "Anggota PUK SPSI",
-                            kategori: kategori,
-                            sentimen: sentimen,
-                            detailPertanyaan: qaPairs,
-                            picBidang: "Belum Ditentukan",
-                            status: "Belum Ditindaklanjuti",
-                            rencanaTindakLanjut: ""
-                        });
-                    }
-
-                    if (importedItems.length > 0) {
-                        feedbackData = importedItems;
-                        updateDashboard();
-                        showToast(`Berhasil memuat lengkap ${importedItems.length} tanggapan individu!`);
-                    }
-                } catch (err) {
-                    console.error(err);
-                    showToast('Gagal membaca file. Pastikan format .xlsx atau .csv valid.');
-                }
-            };
-            reader.readAsArrayBuffer(file);
-        }
-
-        // Ekspor Ringkasan ke CSV (Bisa dibuka di Excel)
-        function exportReport() {
-            let csv = "No Baris,Waktu,Responden,Departemen,Kategori Pertanyaan,Sentimen,Rincian Jawaban Individu,Bidang PIC,Status,Rencana Tindak Lanjut\n";
-            feedbackData.forEach((d) => {
-                const gabunganJawaban = d.detailPertanyaan.map(q => `[${q.tanya}: ${q.jawab}]`).join(' | ');
-                const row = [
-                    `"${d.rowNumber}"`,
-                    `"${d.timestamp}"`,
-                    `"${d.nama}"`,
-                    `"${d.departemen}"`,
-                    `"${d.kategori}"`,
-                    `"${d.sentimen}"`,
-                    `"${gabunganJawaban.replace(/"/g, '""')}"`,
-                    `"${d.picBidang}"`,
-                    `"${d.status}"`,
-                    `"${d.rencanaTindakLanjut.replace(/"/g, '""')}"`
-                ];
-                csv += row.join(",") + "\n";
-            });
-
-            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'Laporan_Tindak_Lanjut_PUK_SPSI_2026.csv';
-            a.click();
-            URL.revokeObjectURL(url);
-            showToast('Laporan CSV berhasil diunduh!');
-        }
-
-        // Notifikasi Toast
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toastMsg').innerText = msg;
-            toast.classList.remove('translate-y-20', 'opacity-0');
-            setTimeout(() => {
-                toast.classList.add('translate-y-20', 'opacity-0');
-            }, 3000);
-        }
-    </script>
+<body>
+<header class="top"><div class="in">
+ <div><h1>Panel Rapat Pengurus PUK SPSI</h1><p>Kritik dan saran anggota, periode 2026</p></div>
+ <div class="btns">
+  <label class="btn" tabindex="0">Impor Excel/CSV<input type="file" id="file" accept=".xlsx,.xls,.csv" hidden onchange="importFile(event)"></label>
+  <button class="btn" onclick="addDlg.showModal()">Tambah masukan</button>
+  <button class="btn" onclick="exportCSV()">Unduh rekap</button>
+  <button class="btn go" onclick="startRapat()">Mulai Mode Rapat</button>
+ </div></div></header>
+
+<main class="wrap">
+<section class="brief">
+ <div class="card">
+  <p class="say" id="say"></p>
+  <button class="btn go" onclick="startRapat()">Mulai dari yang paling mendesak</button>
+  <div class="tiles" id="tiles"></div>
+ </div>
+ <div class="card">
+  <h2>Sudah sampai mana tindak lanjutnya?</h2>
+  <div class="stack" id="stack"></div><div class="legend" id="legend"></div>
+ </div>
+</section>
+
+<section>
+ <h2>Masukan anggota per tema</h2>
+ <p class="sub">Klik satu tema untuk menampilkan masukannya saja.</p>
+ <div class="themes" id="themes"></div>
+</section>
+
+<section>
+ <h2>Daftar masukan</h2>
+ <p class="sub" id="count"></p>
+ <div class="filters">
+  <input id="q" type="search" placeholder="Cari kata, misalnya APD, lembur, katering" oninput="F.q=this.value;renderList()" aria-label="Cari">
+  <select id="fs" onchange="F.sent=this.value;renderList()" aria-label="Jenis masukan"><option value="ALL">Semua jenis</option><option value="Negatif">Keluhan</option><option value="Improvement">Saran perbaikan</option><option value="Positif">Apresiasi</option></select>
+  <select id="ft" onchange="F.st=this.value;renderList()" aria-label="Status"><option value="ALL">Semua status</option></select>
+  <select id="fo" onchange="F.sort=this.value;renderList()" aria-label="Urutan"><option value="prio">Urut: paling mendesak</option><option value="new">Urut: terbaru</option></select>
+  <button class="btn" style="color:var(--navy);border-color:var(--line);background:#fff" onclick="resetF()">Hapus filter</button>
+ </div>
+ <div id="list"></div>
+</section>
+<footer>Data tersimpan otomatis di perangkat ini. <button onclick="resetSeed()">Kembalikan data awal</button></footer>
+</main>
+
+<div class="focus" id="focus" hidden></div>
+
+<dialog id="addDlg"><form method="dialog" onsubmit="return addItem(event)">
+ <h2>Tambah masukan anggota</h2>
+ <label for="nd">Bagian / departemen</label><input id="nd" required placeholder="Contoh: Produksi Line 2">
+ <label for="nc">Tema</label><select id="nc"></select>
+ <label for="ns">Jenis masukan</label><select id="ns"><option value="Improvement">Saran perbaikan</option><option value="Negatif">Keluhan</option><option value="Positif">Apresiasi</option></select>
+ <label for="nt">Isi masukan</label><textarea id="nt" rows="4" required></textarea>
+ <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px"><button class="btn" type="button" style="color:var(--ink);border-color:var(--line)" onclick="addDlg.close()">Batal</button><button class="btn go">Simpan masukan</button></div>
+</form></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer onerror="void 0"></script>
+<script>
+const SEED=[{"id":1,"timestamp":"2026-02-04 08:12:15","departemen":"Produksi - Line 1","kategori":"Komunikasi & Transparansi Informasi","sentimen":"Improvement","detailPertanyaan":[{"tanya":"Bagaimana penilaian Anda terhadap kinerja PUK SPSI saat ini?","jawab":"Cukup baik, namun perlu ditingkatkan lagi sosialisasinya."},{"tanya":"Apakah informasi mengenai PKB dan hasil perundingan sudah tersampaikan dengan jelas?","jawab":"Belum merata, terutama untuk anggota yang bekerja di shift malam."},{"tanya":"Kritik dan Saran untuk PUK SPSI ke depannya","jawab":"Mohon hasil perundingan bipartit atau info penting dari serikat dibuatkan ringkasan infografis yang dibagikan rutin ke grup WhatsApp tiap bagian dan ditempel di mading utama."}],"picBidang":"Bidang Organisasi & Informasi","status":"Dalam Pembahasan","rencanaTindakLanjut":"Menyusun buletin digital satu halaman setiap kali selesai rapat bipartit dengan manajemen."},{"id":2,"timestamp":"2026-02-04 09:30:44","departemen":"Warehouse / Logistik","kategori":"K3 & Lingkungan Kerja","sentimen":"Negatif","detailPertanyaan":[{"tanya":"Bagaimana penilaian Anda terhadap kinerja PUK SPSI saat ini?","jawab":"Kurang responsif terhadap keluhan fasilitas kerja di lapangan."},{"tanya":"Apakah informasi mengenai PKB dan hasil perundingan sudah tersampaikan dengan jelas?","jawab":"Sudah cukup jelas."},{"tanya":"Kritik dan Saran untuk PUK SPSI ke depannya","jawab":"Penggantian APD seperti sepatu safety dan sarung tangan di bagian bongkar muat sangat lambat. Pengurus bidang K3 tolong lebih aktif mengawal pengajuan APD ke bagian GA/HRD."}],"picBidang":"Bidang K3 & Lingkungan Hidup","status":"Belum Ditindaklanjuti","rencanaTindakLanjut":"Inspeksi lapangan area warehouse dan audit masa pakai APD bersama tim P2K3."},{"id":3,"timestamp":"2026-02-04 11:05:19","departemen":"Quality Control (QC)","kategori":"Kinerja & Responsivitas Pengurus","sentimen":"Positif","detailPertanyaan":[{"tanya":"Bagaimana penilaian Anda terhadap kinerja PUK SPSI saat ini?","jawab":"Sangat baik, pengurus cepat tanggap saat ada anggota yang butuh pendampingan."},{"tanya":"Apakah informasi mengenai PKB dan hasil perundingan sudah tersampaikan dengan jelas?","jawab":"Sangat jelas dan transparan."},{"tanya":"Kritik dan Saran untuk PUK SPSI ke depannya","jawab":"Terima kasih atas pendampingan pengurus PUK kemarin saat menyelesaikan masalah administrasi BPJS Kesehatan anggota. Pertahankan kekompakan dan respons cepat seperti ini."}],"picBidang":"Bidang Pembelaan & Advokasi","status":"Selesai / Terealisasi","rencanaTindakLanjut":"Dipertahankan sebagai standar layanan advokasi cepat tanggap PUK SPSI."},{"id":4,"timestamp":"2026-02-05 07:45:02","departemen":"Maintenance","kategori":"Kesejahteraan, Upah & PKB","sentimen":"Improvement","detailPertanyaan":[{"tanya":"Bagaimana penilaian Anda terhadap kinerja PUK SPSI saat ini?","jawab":"Baik, sudah banyak kemajuan dibanding tahun lalu."},{"tanya":"Apakah informasi mengenai PKB dan hasil perundingan sudah tersampaikan dengan jelas?","jawab":"Perlu sosialisasi ulang bagi karyawan baru."},{"tanya":"Kritik dan Saran untuk PUK SPSI ke depannya","jawab":"Banyak anggota baru yang belum paham cara perhitungan upah lembur hari libur nasional dan tunjangan shift sesuai PKB. Mohon diadakan sesi edukasi/bedah buku saku PKB."}],"picBidang":"Bidang Pendidikan & PKB","status":"Belum Ditindaklanjuti","rencanaTindakLanjut":"Menjadwalkan sosialisasi isi PKB khusus karyawan baru dan kontrak secara berkala."},{"id":5,"timestamp":"2026-02-05 14:22:10","departemen":"Packaging","kategori":"Kesejahteraan, Upah & PKB","sentimen":"Negatif","detailPertanyaan":[{"tanya":"Bagaimana penilaian Anda terhadap kinerja PUK SPSI saat ini?","jawab":"Perlu lebih tegas dalam memperjuangkan kesejahteraan."},{"tanya":"Apakah informasi mengenai PKB dan hasil perundingan sudah tersampaikan dengan jelas?","jawab":"Cukup jelas."},{"tanya":"Kritik dan Saran untuk PUK SPSI ke depannya","jawab":"Kualitas menu makan katering untuk shift 2 dan shift 3 sering kurang layak dan porsinya sedikit. Mohon PUK segera mengevaluasi vendor katering bersama manajemen."}],"picBidang":"Bidang Kesejahteraan","status":"Dalam Pembahasan","rencanaTindakLanjut":"Melakukan sidak kantin pada jam makan shift 2 & 3 serta menyampaikan bukti evaluasi ke HRD."},{"id":6,"timestamp":"2026-02-06 08:50:33","departemen":"Admin & Umum","kategori":"Komunikasi & Transparansi Informasi","sentimen":"Positif","detailPertanyaan":[{"tanya":"Bagaimana penilaian Anda terhadap kinerja PUK SPSI saat ini?","jawab":"Sangat amanah dan transparan."},{"tanya":"Apakah informasi mengenai PKB dan hasil perundingan sudah tersampaikan dengan jelas?","jawab":"Jelas."},{"tanya":"Kritik dan Saran untuk PUK SPSI ke depannya","jawab":"Laporan keuangan kas sosial, dana duka, dan iuran anggota sudah sangat terbuka dan mudah diakses. Semoga PUK SPSI semakin solid dan dipercaya seluruh karyawan."}],"picBidang":"Bendahara PUK","status":"Selesai / Terealisasi","rencanaTindakLanjut":"Melanjutkan pelaporan keuangan berkala setiap triwulan kepada anggota."},{"id":7,"timestamp":"2026-02-06 15:18:47","departemen":"Produksi - Line 2","kategori":"K3 & Lingkungan Kerja","sentimen":"Improvement","detailPertanyaan":[{"tanya":"Bagaimana penilaian Anda terhadap kinerja PUK SPSI saat ini?","jawab":"Sudah baik, tinggal ditingkatkan pengawasan lingkungan kerjanya."},{"tanya":"Apakah informasi mengenai PKB dan hasil perundingan sudah tersampaikan dengan jelas?","jawab":"Sudah cukup."},{"tanya":"Kritik dan Saran untuk PUK SPSI ke depannya","jawab":"Sirkulasi udara di area mesin produksi Line 2 terasa sangat panas saat siang hari. Mohon PUK mengusulkan penambahan exhaust fan atau perbaikan pendingin ruangan ke manajemen."}],"picBidang":"Bidang K3 & Lingkungan Hidup","status":"Belum Ditindaklanjuti","rencanaTindakLanjut":"Mengukur suhu ruangan kerja Line 2 sebagai dasar usulan perbaikan ventilasi dalam rapat P2K3."},{"id":8,"timestamp":"2026-02-07 10:12:05","departemen":"Produksi - Line 3","kategori":"Kinerja & Responsivitas Pengurus","sentimen":"Improvement","detailPertanyaan":[{"tanya":"Bagaimana penilaian Anda terhadap kinerja PUK SPSI saat ini?","jawab":"Cukup baik, tapi kadang sulit menemui pengurus saat jam istirahat."},{"tanya":"Apakah informasi mengenai PKB dan hasil perundingan sudah tersampaikan dengan jelas?","jawab":"Lumayan jelas."},{"tanya":"Kritik dan Saran untuk PUK SPSI ke depannya","jawab":"Sebaiknya dibuatkan jadwal piket pengurus di ruang sekretariat PUK pada jam istirahat agar anggota yang ingin berkonsultasi tahu siapa pengurus yang bertugas."}],"picBidang":"Sekretaris PUK","status":"Dalam Pembahasan","rencanaTindakLanjut":"Menyusun jadwal piket bergilir pengurus di sekretariat PUK saat jam istirahat shift 1 & 2."},{"id":9,"timestamp":"2026-02-07 13:40:21","departemen":"Teknik / Utility","kategori":"Kesejahteraan, Upah & PKB","sentimen":"Positif","detailPertanyaan":[{"tanya":"Bagaimana penilaian Anda terhadap kinerja PUK SPSI saat ini?","jawab":"Sangat peduli dengan kondisi sosial anggota."},{"tanya":"Apakah informasi mengenai PKB dan hasil perundingan sudah tersampaikan dengan jelas?","jawab":"Sudah jelas."},{"tanya":"Kritik dan Saran untuk PUK SPSI ke depannya","jawab":"Program santunan rawat inap dan santunan duka cita dari PUK sangat membantu meringankan beban anggota yang terkena musibah. Terima kasih atas kepedulian pengurus."}],"picBidang":"Bidang Sosial & Kesejahteraan","status":"Selesai / Terealisasi","rencanaTindakLanjut":"Mempertahankan dan mengkaji peningkatan nominal santunan pada Rapat Kerja Tahunan."},{"id":10,"timestamp":"2026-02-08 09:05:55","departemen":"Finishing","kategori":"Kesejahteraan, Upah & PKB","sentimen":"Negatif","detailPertanyaan":[{"tanya":"Bagaimana penilaian Anda terhadap kinerja PUK SPSI saat ini?","jawab":"Masih ada ketimpangan aturan cuti di lapangan."},{"tanya":"Apakah informasi mengenai PKB dan hasil perundingan sudah tersampaikan dengan jelas?","jawab":"Atasan di line sering tidak mengikuti aturan PKB."},{"tanya":"Kritik dan Saran untuk PUK SPSI ke depannya","jawab":"Pengajuan cuti tahunan di bagian finishing sering dipersulit oleh leader meskipun sudah diajukan jauh-jauh hari. Mohon PUK menindaklanjuti agar hak cuti karyawan sesuai PKB."}],"picBidang":"Bidang Pembelaan & Advokasi","status":"Belum Ditindaklanjuti","rencanaTindakLanjut":"Koordinasi dengan HRD dan Supervisor produksi untuk menyelaraskan SOP pengajuan cuti tahunan."},{"id":11,"timestamp":"2026-02-08 16:14:12","departemen":"Gudang Bahan Baku","kategori":"Komunikasi & Transparansi Informasi","sentimen":"Improvement","detailPertanyaan":[{"tanya":"Bagaimana penilaian Anda terhadap kinerja PUK SPSI saat ini?","jawab":"Baik, perlu pembaruan media informasi."},{"tanya":"Apakah informasi mengenai PKB dan hasil perundingan sudah tersampaikan dengan jelas?","jawab":"Mading jarang diperbarui."},{"tanya":"Kritik dan Saran untuk PUK SPSI ke depannya","jawab":"Papan mading PUK di dekat pintu masuk karyawan harap diperbarui secara berkala minimal sebulan sekali dengan info ketenagakerjaan dan agenda kegiatan serikat."}],"picBidang":"Bidang Organisasi & Informasi","status":"Belum Ditindaklanjuti","rencanaTindakLanjut":"Menugaskan tim publikasi internal memperbarui papan informasi setiap awal bulan."},{"id":12,"timestamp":"2026-02-09 08:25:39","departemen":"Pengiriman / Ekspedisi","kategori":"K3 & Lingkungan Kerja","sentimen":"Positif","detailPertanyaan":[{"tanya":"Bagaimana penilaian Anda terhadap kinerja PUK SPSI saat ini?","jawab":"Bagus dan sigap mengawal keselamatan kerja."},{"tanya":"Apakah informasi mengenai PKB dan hasil perundingan sudah tersampaikan dengan jelas?","jawab":"Sudah jelas."},{"tanya":"Kritik dan Saran untuk PUK SPSI ke depannya","jawab":"Apresiasi untuk tim K3 PUK yang sudah mendorong perbaikan jalur pejalan kaki dan marka forklift di area loading dock sehingga aktivitas bongkar muat lebih aman."}],"picBidang":"Bidang K3 & Lingkungan Hidup","status":"Selesai / Terealisasi","rencanaTindakLanjut":"Monitoring rutin kedisiplinan jalur keselamatan di area loading dock."},{"id":13,"timestamp":"2026-02-09 14:50:18","departemen":"Lab / R&D","kategori":"Kinerja & Responsivitas Pengurus","sentimen":"Positif","detailPertanyaan":[{"tanya":"Bagaimana penilaian Anda terhadap kinerja PUK SPSI saat ini?","jawab":"Sangat kompak dan positif."},{"tanya":"Apakah informasi mengenai PKB dan hasil perundingan sudah tersampaikan dengan jelas?","jawab":"Sudah tersampaikan dengan baik."},{"tanya":"Kritik dan Saran untuk PUK SPSI ke depannya","jawab":"Kegiatan olahraga bersama dan bakti sosial yang diadakan PUK sangat positif untuk mempererat silaturahmi antar bagian. Mohon diagendakan rutin setiap tahun."}],"picBidang":"Bidang Pemuda, Olahraga & Seni","status":"Dalam Pembahasan","rencanaTindakLanjut":"Memasukkan turnamen olahraga antar departemen ke dalam program kerja semester II."},{"id":14,"timestamp":"2026-02-10 07:30:44","departemen":"Produksi - Shift 3","kategori":"K3 & Lingkungan Kerja","sentimen":"Negatif","detailPertanyaan":[{"tanya":"Bagaimana penilaian Anda terhadap kinerja PUK SPSI saat ini?","jawab":"Perlu perhatian khusus untuk pekerja shift malam."},{"tanya":"Apakah informasi mengenai PKB dan hasil perundingan sudah tersampaikan dengan jelas?","jawab":"Cukup jelas."},{"tanya":"Kritik dan Saran untuk PUK SPSI ke depannya","jawab":"Saat shift 3 seringkali tidak ada petugas medis yang berjaga di klinik pabrik. Jika terjadi sakit mendadak atau kecelakaan kerja ringan, karyawan kesulitan mendapat pertolongan pertama."}],"picBidang":"Bidang K3 & Kesejahteraan","status":"Belum Ditindaklanjuti","rencanaTindakLanjut":"Mengajukan surat resmi ke manajemen agar klinik pabrik menyiagakan petugas medis/P3K di shift 3."},{"id":15,"timestamp":"2026-02-10 11:45:09","departemen":"Operator Mesin","kategori":"Kinerja & Responsivitas Pengurus","sentimen":"Improvement","detailPertanyaan":[{"tanya":"Bagaimana penilaian Anda terhadap kinerja PUK SPSI saat ini?","jawab":"Sudah baik, namun pelibatan anggota sebelum perundingan perlu diperluas."},{"tanya":"Apakah informasi mengenai PKB dan hasil perundingan sudah tersampaikan dengan jelas?","jawab":"Perlu penjaringan aspirasi sebelum perundingan."},{"tanya":"Kritik dan Saran untuk PUK SPSI ke depannya","jawab":"Sebelum tim perunding PUK maju berunding dengan manajemen terkait kenaikan upah atau pembaruan PKB, mohon diadakan survei usulan dari anggota terlebih dahulu."}],"picBidang":"Ketua & Tim Perunding PKB","status":"Selesai / Terealisasi","rencanaTindakLanjut":"Formulir aspirasi online ini menjadi instrumen resmi penjaringan usulan sebelum perundingan."},{"id":16,"timestamp":"2026-02-11 08:19:52","departemen":"Produksi - Assembly","kategori":"Kesejahteraan, Upah & PKB","sentimen":"Negatif","detailPertanyaan":[{"tanya":"Bagaimana penilaian Anda terhadap kinerja PUK SPSI saat ini?","jawab":"Mohon bantu kawal masalah selisih jam lembur."},{"tanya":"Apakah informasi mengenai PKB dan hasil perundingan sudah tersampaikan dengan jelas?","jawab":"Sudah jelas, tapi pelaksanaannya di payroll sering selisih."},{"tanya":"Kritik dan Saran untuk PUK SPSI ke depannya","jawab":"Sering terjadi selisih perhitungan jam lembur di akhir bulan yang tidak langsung masuk slip gaji bulan berjalan dan baru dirapel bulan depannya tanpa pemberitahuan jelas."}],"picBidang":"Bidang Pengupahan & PKB","status":"Belum Ditindaklanjuti","rencanaTindakLanjut":"Mengumpulkan data bukti SPL anggota yang selisih untuk diklarifikasi bersama bagian Payroll HRD."},{"id":17,"timestamp":"2026-02-11 13:55:27","departemen":"Packing & Ekspedisi","kategori":"Komunikasi & Transparansi Informasi","sentimen":"Improvement","detailPertanyaan":[{"tanya":"Bagaimana penilaian Anda terhadap kinerja PUK SPSI saat ini?","jawab":"Baik, perlu jalur pengaduan khusus yang lebih nyaman bagi anggota."},{"tanya":"Apakah informasi mengenai PKB dan hasil perundingan sudah tersampaikan dengan jelas?","jawab":"Cukup jelas."},{"tanya":"Kritik dan Saran untuk PUK SPSI ke depannya","jawab":"Banyak anggota perempuan yang sungkan melapor langsung ke sekretariat jika ada kendala di line kerja. Mohon disediakan perwakilan pengurus perempuan atau jalur aduan yang menjaga privasi."}],"picBidang":"Bidang Pemberdayaan Perempuan & Organisasi","status":"Belum Ditindaklanjuti","rencanaTindakLanjut":"Menunjuk koordinator bidang perempuan sebagai titik kontak khusus pengaduan dan konsultasi anggota."}];
+const KEY='puk-spsi-2026-panel';
+const SENT={Positif:{l:'Apresiasi',c:'pos'},Improvement:{l:'Saran perbaikan',c:'imp'},Negatif:{l:'Keluhan',c:'neg'}};
+const ST=['Belum Ditindaklanjuti','Dalam Pembahasan','Selesai / Terealisasi'];
+const STL=['Belum ditindaklanjuti','Sedang dibahas','Selesai'],STC=['#dc2626','#f59e0b','#059669'];
+const CATS=[
+ {n:'Kinerja & Responsivitas Pengurus',s:'Kinerja pengurus',q:'Apakah pengurus cepat mendampingi anggota?'},
+ {n:'Komunikasi & Transparansi Informasi',s:'Komunikasi dan informasi',q:'Apakah kabar serikat dan PKB sampai ke semua?'},
+ {n:'Kesejahteraan, Upah & PKB',s:'Upah, BPJS dan kesejahteraan',q:'Apakah hak anggota sesuai PKB?'},
+ {n:'K3 & Lingkungan Kerja',s:'Keselamatan kerja (K3)',q:'Apakah tempat kerja aman dan layak?'}];
+const catS=n=>(CATS.find(c=>c.n===n)||{s:n}).s;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+let data=load(),F={q:'',cat:'ALL',sent:'ALL',st:'ALL',sort:'prio'},queue=[],fi=0;
+
+function load(){try{const s=localStorage.getItem(KEY);if(s)return JSON.parse(s)}catch(e){}return JSON.parse(JSON.stringify(SEED))}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),3200)}
+const main=d=>{const a=d.detailPertanyaan||[];return a.length?a[a.length-1].jawab:''};
+const stIdx=d=>Math.max(0,ST.indexOf(d.status));
+const prio=d=>stIdx(d)*10+({Negatif:0,Improvement:1,Positif:2}[d.sentimen]??1);
+const cnt=(arr,f)=>arr.filter(f).length;
+
+function render(){renderBrief();renderThemes();renderList();save()}
+
+function renderBrief(){
+ const n=data.length,belum=cnt(data,d=>stIdx(d)===0),urg=cnt(data,d=>d.sentimen==='Negatif'&&stIdx(d)<2);
+ const open=CATS.map(c=>({c,k:cnt(data,d=>d.kategori===c.n&&stIdx(d)<2)})).sort((a,b)=>b.k-a.k)[0];
+ $('say').innerHTML=n?`<b>${belum} dari ${n} masukan belum ditindaklanjuti.</b> ${urg?`${urg} di antaranya keluhan yang perlu diputuskan lebih dulu. `:''}${open&&open.k?`Tema yang paling banyak menunggu: ${esc(open.c.s)} (${open.k} masukan).`:''}`:'Belum ada masukan. Impor file jawaban formulir atau tambahkan masukan.';
+ const t=(k,v,l,c)=>`<button class="tile ${c}" onclick="${k}"><b>${v}</b><span>${l}</span></button>`;
+ $('tiles').innerHTML=t("resetF()",n,'Total masukan','')+t("setSent('Positif')",cnt(data,d=>d.sentimen==='Positif'),'Apresiasi','pos')+t("setSent('Improvement')",cnt(data,d=>d.sentimen==='Improvement'),'Saran perbaikan','imp')+t("setSent('Negatif')",cnt(data,d=>d.sentimen==='Negatif'),'Keluhan','neg');
+ $('stack').innerHTML=ST.map((s,i)=>`<i style="width:${n?cnt(data,d=>stIdx(d)===i)/n*100:0}%;background:${STC[i]}"></i>`).join('');
+ $('legend').innerHTML=ST.map((s,i)=>`<span><i style="background:${STC[i]}"></i>${STL[i]}: <b>${cnt(data,d=>stIdx(d)===i)}</b></span>`).join('');
+}
+
+function renderThemes(){
+ $('themes').innerHTML=CATS.map(c=>{const it=data.filter(d=>d.kategori===c.n),k=it.length;
+  const seg=['Negatif','Improvement','Positif'].map((s,i)=>`<i style="width:${k?cnt(it,d=>d.sentimen===s)/k*100:0}%;background:${['#c62828','#e0a100','#0a8f64'][i]}"></i>`).join('');
+  return `<button class="theme ${F.cat===c.n?'on':''}" onclick="setCat('${c.n.replace(/'/g,"\\'")}')"><h3>${esc(c.s)}</h3><p>${esc(c.q)}</p><div class="bar" title="Merah: keluhan, kuning: saran, hijau: apresiasi">${seg}</div><div class="n"><b>${k}</b> masukan, ${cnt(it,d=>d.sentimen==='Negatif')} keluhan, ${cnt(it,d=>stIdx(d)===0)} belum ditindaklanjuti</div></button>`}).join('');
+}
+
+function filtered(){
+ const q=F.q.trim().toLowerCase();
+ const r=data.filter(d=>(F.cat==='ALL'||d.kategori===F.cat)&&(F.sent==='ALL'||d.sentimen===F.sent)&&(F.st==='ALL'||d.status===F.st)&&(!q||JSON.stringify([d.detailPertanyaan,d.departemen,d.picBidang,d.rencanaTindakLanjut]).toLowerCase().includes(q)));
+ return r.sort((a,b)=>F.sort==='new'?String(b.timestamp).localeCompare(String(a.timestamp)):prio(a)-prio(b)||a.id-b.id);
+}
+
+function renderList(){
+ const r=filtered(),on=F.cat!=='ALL'||F.sent!=='ALL'||F.st!=='ALL'||F.q;
+ $('count').textContent=`Menampilkan ${r.length} dari ${data.length} masukan${on?' (filter aktif)':''}. Yang paling mendesak ada di atas.`;
+ $('list').innerHTML=r.length?r.map(d=>{const s=SENT[d.sentimen]||SENT.Improvement;
+  const qa=(d.detailPertanyaan||[]).map(x=>`<div class="qa"><small>${esc(x.tanya)}</small>${esc(x.jawab)}</div>`).join('');
+  return `<article class="item ${s.c}"><div class="meta"><span class="b ${s.c}">${s.l}</span><span class="cat">${esc(catS(d.kategori))}</span><span>Bagian ${esc(d.departemen||'-')}, ${esc(String(d.timestamp).slice(0,10))}${d.auto?', jenis dikira otomatis':''}</span></div>
+  <blockquote>${esc(main(d))}</blockquote>
+  <details><summary>Lihat semua jawaban anggota ini</summary>${qa}</details>
+  <div class="act"><div><small>Rencana pengurus (penanggung jawab: ${esc(d.picBidang||'belum ditentukan')})</small><p>${d.rencanaTindakLanjut?esc(d.rencanaTindakLanjut):'<i>Belum ada rencana. Bahas di rapat.</i>'}</p></div>
+  <div class="ctl"><select class="s${stIdx(d)}" onchange="setStatus(${d.id},this.value)" aria-label="Status">${ST.map((x,i)=>`<option value="${x}" ${d.status===x?'selected':''}>${STL[i]}</option>`).join('')}</select><button onclick="startRapat(${d.id})">Bahas sekarang</button></div></div></article>`}).join(''):'<div class="card empty">Tidak ada masukan yang cocok. Ubah kata kunci atau klik Hapus filter.</div>';
+}
+
+function setCat(c){F.cat=F.cat===c?'ALL':c;renderThemes();renderList();$('list').scrollIntoView({behavior:'smooth'})}
+function setSent(s){F.sent=s;$('fs').value=s;renderList();$('list').scrollIntoView({behavior:'smooth'})}
+function resetF(){F={q:'',cat:'ALL',sent:'ALL',st:'ALL',sort:'prio'};$('q').value='';$('fs').value='ALL';$('ft').value='ALL';$('fo').value='prio';renderThemes();renderList()}
+function setStatus(id,v){const d=data.find(x=>x.id===id);if(d){d.status=v;render();toast('Status diubah: '+STL[ST.indexOf(v)])}}
+
+/* Mode rapat */
+function startRapat(id){
+ if(id==null){resetF();queue=data.filter(d=>stIdx(d)<2).sort((a,b)=>prio(a)-prio(b)||a.id-b.id).map(d=>d.id)}
+ else queue=filtered().map(d=>d.id);
+ if(!queue.length){toast('Semua masukan sudah selesai. Tidak ada yang perlu dibahas.');return}
+ fi=id==null?0:Math.max(0,queue.indexOf(id));renderFocus();$('focus').hidden=false;document.body.style.overflow='hidden'}
+function closeRapat(){$('focus').hidden=true;document.body.style.overflow='';render()}
+const cur=()=>data.find(d=>d.id===queue[fi]);
+function go(n){fi=Math.min(queue.length-1,Math.max(0,fi+n));renderFocus()}
+function upd(k,v){const d=cur();d[k]=v;save()}
+function fStatus(i){upd('status',ST[i]);renderFocus()}
+function renderFocus(){
+ const d=cur(),s=SENT[d.sentimen]||SENT.Improvement,qa=(d.detailPertanyaan||[]).slice(0,-1);
+ $('focus').innerHTML=`<div class="fh"><b>Mode Rapat</b><span>Masukan ${fi+1} dari ${queue.length}</span><div class="prog"><i style="width:${(fi+1)/queue.length*100}%"></i></div><button class="btn" onclick="closeRapat()">Selesai (Esc)</button></div>
+ <div class="fb"><div><div class="meta"><span class="b ${s.c}">${s.l}</span><span class="cat">${esc(catS(d.kategori))}</span><span>Bagian ${esc(d.departemen||'-')}</span></div>
+  <blockquote>${esc(main(d))}</blockquote>
+  ${qa.length?`<details><summary>Jawaban lain dari anggota ini</summary>${qa.map(x=>`<div class="qa"><small>${esc(x.tanya)}</small>${esc(x.jawab)}</div>`).join('')}</details>`:''}</div>
+ <aside class="side"><h3>Keputusan rapat</h3>
+  <div class="seg">${ST.map((x,i)=>`<button class="${d.status===x?'on':''}" onclick="fStatus(${i})">${STL[i]}</button>`).join('')}</div>
+  <label for="f1">Penanggung jawab (bidang atau nama)</label><input id="f1" value="${esc(d.picBidang)}" oninput="upd('picBidang',this.value)">
+  <label for="f2">Langkah yang akan dilakukan</label><textarea id="f2" rows="3" oninput="upd('rencanaTindakLanjut',this.value)">${esc(d.rencanaTindakLanjut)}</textarea>
+  <label for="f3">Catatan rapat</label><textarea id="f3" rows="2" oninput="upd('catatan',this.value)">${esc(d.catatan)}</textarea>
+  <label for="f4">Jenis masukan (koreksi jika salah)</label><select id="f4" onchange="upd('sentimen',this.value);upd('auto',false);renderFocus()">${Object.keys(SENT).map(k=>`<option value="${k}" ${d.sentimen===k?'selected':''}>${SENT[k].l}</option>`).join('')}</select></aside></div>
+ <div class="ff"><button onclick="go(-1)" ${fi?'':'disabled'}>Sebelumnya</button><button onclick="go(1)" ${fi<queue.length-1?'':'disabled'}>Berikutnya</button></div>`}
+document.addEventListener('keydown',e=>{if($('focus').hidden)return;if(e.key==='Escape')closeRapat();else if(!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)}});
+
+/* Tambah, impor, ekspor */
+function addItem(e){const id=Math.max(0,...data.map(d=>d.id))+1;
+ data.push({id,timestamp:new Date().toISOString().slice(0,16).replace('T',' '),departemen:$('nd').value,kategori:$('nc').value,sentimen:$('ns').value,detailPertanyaan:[{tanya:'Kritik dan saran utama',jawab:$('nt').value}],picBidang:'Belum ditentukan',status:ST[0],rencanaTindakLanjut:''});
+ e.target.reset();addDlg.close();render();toast('Masukan ditambahkan');return false}
+function classify(all,last){
+ const req=/mohon|sebaiknya|harap|tolong|perlu|usul|diadakan|dibuatkan/.test(last),
+ neg=/kecewa|buruk|lambat|kurang|selisih|dipersulit|tidak ada|sulit|keluhan|lalai|tidak mengikuti/.test(last),
+ pos=/terima kasih|apresiasi|mantap|puas|membantu|bagus/.test(last);
+ const sentimen=neg?'Negatif':(pos&&!req?'Positif':'Improvement');
+ let k='Kinerja & Responsivitas Pengurus';
+ if(/k3|apd|safety|panas|klinik|kecelakaan/.test(all))k='K3 & Lingkungan Kerja';
+ else if(/pkb|upah|lembur|cuti|katering|kantin|bpjs|gaji/.test(all))k='Kesejahteraan, Upah & PKB';
+ else if(/info|transparan|sosialisasi|mading|komunikasi|laporan/.test(all))k='Komunikasi & Transparansi Informasi';
+ return {sentimen,kategori:k}}
+function ingest(rows){
+ if(!rows||rows.length<2){toast('File kosong atau tidak ada baris jawaban.');return}
+ const h=rows[0],have=new Set(data.map(d=>d.timestamp+'|'+main(d)));let id=Math.max(0,...data.map(d=>d.id)),add=0;
+ for(const r of rows.slice(1)){
+  const qa=[];for(let c=1;c<h.length;c++){const v=String(r[c]??'').trim();if(v)qa.push({tanya:String(h[c]||'Pertanyaan '+c).trim(),jawab:v})}
+  if(!qa.length)continue;
+  const ts=String(r[0]||'').trim(),key=ts+'|'+qa[qa.length-1].jawab;if(have.has(key))continue;have.add(key);
+  const all=qa.map(x=>x.jawab).join(' ').toLowerCase(),c=classify(all,qa[qa.length-1].jawab.toLowerCase());
+  data.push({id:++id,timestamp:ts||'-',departemen:'-',kategori:c.kategori,sentimen:c.sentimen,auto:true,detailPertanyaan:qa,picBidang:'Belum ditentukan',status:ST[0],rencanaTindakLanjut:''});add++}
+ render();toast(add?`${add} masukan baru ditambahkan. Jenis dan tema dikira otomatis, mohon dicek saat rapat.`:'Tidak ada masukan baru. Semua baris sudah ada.')}
+function parseCSV(t){const rows=[];let r=[],c='',q=false;t=t.replace(/^\uFEFF/,'');
+ for(let i=0;i<t.length;i++){const ch=t[i];
+  if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}
+  else if(ch=='"')q=true;else if(ch==','){r.push(c);c=''}
+  else if(ch=='\n'||ch=='\r'){if(ch=='\r'&&t[i+1]=='\n')i++;r.push(c);rows.push(r);r=[];c=''}else c+=ch}
+ if(c||r.length){r.push(c);rows.push(r)}return rows}
+function importFile(ev){const f=ev.target.files[0];if(!f)return;const r=new FileReader();
+ if(/\.csv$/i.test(f.name)){r.onload=()=>ingest(parseCSV(r.result));r.readAsText(f)}
+ else if(window.XLSX){r.onload=()=>{try{const wb=XLSX.read(new Uint8Array(r.result),{type:'array'});ingest(XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:''}))}catch(x){toast('File tidak bisa dibaca. Coba simpan sebagai CSV.')}};r.readAsArrayBuffer(f)}
+ else toast('Impor .xlsx butuh internet. Simpan file sebagai .csv lalu impor lagi.');
+ ev.target.value=''}
+function exportCSV(){
+ const cell=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+ const rows=[['No','Waktu','Bagian','Tema','Jenis','Seluruh jawaban','Penanggung jawab','Status','Langkah','Catatan rapat']].concat(data.map(d=>[d.id,d.timestamp,d.departemen,d.kategori,SENT[d.sentimen].l,(d.detailPertanyaan||[]).map(x=>x.tanya+': '+x.jawab).join(' | '),d.picBidang,d.status,d.rencanaTindakLanjut,d.catatan||'']));
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+rows.map(r=>r.map(cell).join(',')).join('\n')],{type:'text/csv;charset=utf-8'}));
+ a.download='Rekap_Rapat_PUK_SPSI_2026.csv';a.click();toast('Rekap diunduh')}
+function resetSeed(){if(confirm('Kembalikan ke data awal? Perubahan status, rencana, dan masukan baru akan hilang.')){data=JSON.parse(JSON.stringify(SEED));resetF();render()}}
+
+$('nc').innerHTML=CATS.map(c=>`<option value="${esc(c.n)}">${esc(c.s)}</option>`).join('');
+$('ft').innerHTML+=ST.map((s,i)=>`<option value="${s}">${STL[i]}</option>`).join('');
+render();
+</script>
 </body>
 </html>
